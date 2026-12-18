@@ -18,10 +18,10 @@ window.STYLES = {
   },
   modern: {
     label: "Modern",
-    blurb: "Photo-led and monochrome. Thin type, big media, quiet confidence.",
-    fonts: { display: "Instrument Sans", body: "Instrument Sans" },
-    colors: [["Canvas", "#F5F4F1"], ["Ink", "#111111"], ["Umber", "#2A2420"], ["Stone", "#8C857C"], ["White", "#FFFFFF"]],
-    accents: [["Ink", "#111111"], ["Clay", "#8A4B2F"], ["Olive", "#4B5A2A"], ["Slate", "#2F3E4E"]]
+    blurb: "Photo-led and airy. Bold and light type, a handwritten accent and soft color blocks.",
+    fonts: { display: "Mulish", body: "Allura script accents" },
+    colors: [["Ink", "#191919"], ["Mist", "#CFD7E3"], ["Sage", "#D8DDC9"], ["Blush", "#F1D9D5"], ["Sand", "#EBDFCD"]],
+    accents: [["Ink", "#191919"], ["Clay", "#8A4B2F"], ["Olive", "#4B5A2A"], ["Slate", "#2F3E4E"]]
   },
   motion: {
     label: "Motion",
