@@ -188,7 +188,23 @@
 
     fillSpecimens();
     if (piece) { buildAccentOptions(); applyOptions(); }
+    heroVideo();
     onScroll();
+  }
+
+  /* Modern hero: ambient background video. Loaded only in Modern, never with reduced motion. */
+  function heroVideo() {
+    var v = document.querySelector(".hero-video");
+    if (!v) return;
+    if (current !== "modern" || reduceMotion.matches) { v.pause(); return; }
+    if (!v.querySelector("source")) {
+      var small = window.matchMedia("(max-width: 640px)").matches;
+      v.innerHTML = '<source src="assets/media/ambient-720.webm" type="video/webm">' +
+        '<source src="assets/media/ambient-' + (small ? "360" : "720") + '.mp4" type="video/mp4">';
+      v.load();
+    }
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { /* autoplay blocked: the poster stays */ });
   }
 
   document.querySelectorAll("[data-set-style]").forEach(function (btn) {
