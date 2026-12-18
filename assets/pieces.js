@@ -18,10 +18,10 @@ window.STYLES = {
   },
   modern: {
     label: "Modern",
-    blurb: "Clean grids, bold type and soft cards. Polished without shouting.",
-    fonts: { display: "Bricolage Grotesque", body: "Figtree" },
-    colors: [["Base", "#F4F3EF"], ["Card", "#FFFFFF"], ["Ink", "#111111"], ["Muted", "#6B6B6B"], ["Accent", "#FF5A1F"]],
-    accents: [["Orange", "#FF5A1F"], ["Sun", "#FFC53D"], ["Mint", "#3DDC97"], ["Sky", "#6EC1FF"]]
+    blurb: "Photo-led and monochrome. Thin type, big media, quiet confidence.",
+    fonts: { display: "Instrument Sans", body: "Instrument Sans" },
+    colors: [["Canvas", "#F5F4F1"], ["Ink", "#111111"], ["Umber", "#2A2420"], ["Stone", "#8C857C"], ["White", "#FFFFFF"]],
+    accents: [["Ink", "#111111"], ["Clay", "#8A4B2F"], ["Olive", "#4B5A2A"], ["Slate", "#2F3E4E"]]
   },
   motion: {
     label: "Motion",
