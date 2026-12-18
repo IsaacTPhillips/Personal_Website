@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Isaac Phillips | Websites for local businesses</title>
   <meta name="description" content="Websites for Bloomington-Normal businesses. See every piece of your site in four styles before you choose.">
+  <link rel="canonical" href="https://isaacphillips.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="See your website four ways before you pick one">
+  <meta property="og:description" content="Websites for Bloomington-Normal businesses. Switch styles and see every piece of your site.">
+  <meta property="og:url" content="https://isaacphillips.net/">
+  <script>(function(){try{var s=new URLSearchParams(location.search).get("style")||localStorage.getItem("ip-style");if(["simple","vibe","modern","motion"].indexOf(s)>-1)document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%231C1B19%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Georgia,serif%22 font-size=%2228%22 text-anchor=%22middle%22 fill=%22%23FBFAF7%22%3EIP%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +24,7 @@
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">IP</span><span class="brand-name">Isaac Phillips</span></a>
     <nav class="topnav" aria-label="Main">
       <a href="#pieces">Pieces</a>
-      <a href="#demos">Demos</a>
+      <a href="#demos" hidden>Demos</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="switcher" role="group" aria-label="Page style">
@@ -44,19 +50,11 @@
         </div>
         <p class="style-now">Current style: <b data-style-label>Simple</b>. <span data-style-blurb></span></p>
       </div>
-      <div class="hero-bento" aria-hidden="true">
-        <div class="tile t1"><span>01</span>First impression</div>
-        <div class="tile t2"><span>04</span>Color</div>
-        <div class="tile t3"><span>05</span>Services</div>
-        <div class="tile t4"><span>06</span>Booking</div>
-      </div>
+      <div class="hero-bento" aria-hidden="true"></div>
     </section>
 
     <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>First impression</span><span>Navigation</span><span>Typography</span><span>Color</span><span>Services</span><span>Booking</span><span>Trust</span>
-        <span>First impression</span><span>Navigation</span><span>Typography</span><span>Color</span><span>Services</span><span>Booking</span><span>Trust</span>
-      </div>
+      <div class="marquee-track"></div>
     </div>
 
     <section class="intro" id="pieces">
@@ -68,7 +66,8 @@
     <div id="piece-list" class="piece-list"></div>
     <noscript><p class="noscript">Turn on JavaScript to see the seven pieces and switch styles.</p></noscript>
 
-    <section class="demos" id="demos">
+    <!-- Hidden until the first demo ships. Remove `hidden` here and on the nav link. -->
+    <section class="demos" id="demos" hidden>
       <p class="kicker">Full demo sites</p>
       <h2>Demo builds in progress</h2>
       <div class="demo-grid">

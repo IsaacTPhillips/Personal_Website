@@ -30,10 +30,25 @@
     return base + "?" + q.toString() + (parts[1] ? "#" + parts[1] : "");
   }
 
-  /* ---------- index page: seven sections ---------- */
+  var TOTAL = pad(PIECES.length);
+
+  /* ---------- index page: hero tiles, marquee, piece sections ---------- */
   function renderIndex() {
     var list = document.getElementById("piece-list");
     if (!list) return;
+
+    var bento = document.querySelector(".hero-bento");
+    if (bento) {
+      bento.innerHTML = [0, 3, 4, 5].map(function (i, n) {
+        return '<div class="tile t' + (n + 1) + '"><span>' + pad(i + 1) + "</span>" + PIECES[i].title + "</div>";
+      }).join("");
+    }
+    var track = document.querySelector(".marquee-track");
+    if (track) {
+      var once = PIECES.map(function (p) { return "<span>" + p.title + "</span>"; }).join("");
+      track.innerHTML = once + once;
+    }
+
     var html = "";
     PIECES.forEach(function (p, i) {
       var changes = p.changes.slice(0, 3).map(function (c) { return "<li>" + c + "</li>"; }).join("");
@@ -41,13 +56,13 @@
         '<section class="piece reveal" id="piece-' + p.id + '" data-piece="' + p.id + '">' +
         '<div class="piece-num" aria-hidden="true">' + pad(i + 1) + "</div>" +
         '<div class="piece-text">' +
-        '<p class="kicker">Piece ' + pad(i + 1) + " of 07</p>" +
+        '<p class="kicker">Piece ' + pad(i + 1) + " of " + TOTAL + "</p>" +
         "<h2>" + p.title + "</h2>" +
         "<p>" + p.short + "</p>" +
         '<ul class="piece-changes">' + changes + "</ul>" +
         '<div class="piece-actions">' +
         '<a class="btn btn-ghost" data-read href="' + pieceHref(p.id, current) + '">Read more</a>' +
-        '<a class="btn btn-primary" data-customize href="' + pieceHref(p.id, current, "#customize") + '">Customize in<span data-style-label></span></a>' +
+        '<a class="btn btn-primary" data-customize href="' + pieceHref(p.id, current, "#customize") + '"><span>Customize in <span data-style-label></span></span></a>' +
         "</div></div>" +
         '<div class="piece-demo">' + p.demo + "</div>" +
         "</section>";
@@ -64,7 +79,7 @@
     PIECES.forEach(function (p, i) { if (p.id === id) idx = i; });
     piece = PIECES[idx];
     document.title = piece.title + " | Isaac Phillips";
-    document.querySelector("[data-piece-num]").textContent = "Piece " + pad(idx + 1) + " of 07";
+    document.querySelector("[data-piece-num]").textContent = "Piece " + pad(idx + 1) + " of " + TOTAL;
     document.querySelector("[data-piece-title]").textContent = piece.title;
     document.querySelector("[data-piece-long]").innerHTML = piece.long.map(function (t) { return "<p>" + t + "</p>"; }).join("");
     document.querySelector("[data-piece-changes]").innerHTML = piece.changes.map(function (c) { return "<li>" + c + "</li>"; }).join("");

@@ -114,8 +114,8 @@ window.PIECES = [
     changes: ["Booking calendar, quote form or call button", "Which details you ask for", "Where requests are sent", "Confirmation message"],
     demo:
       '<div class="spec spec-booking"><span class="spec-field">Your name</span><div class="spec-slots">' +
-      '<button type="button" class="slot">9:00</button><button type="button" class="slot">10:30</button>' +
-      '<button type="button" class="slot">1:00</button><button type="button" class="slot">3:30</button></div>' +
+      '<button type="button" class="slot" aria-pressed="false">9:00</button><button type="button" class="slot" aria-pressed="false">10:30</button>' +
+      '<button type="button" class="slot" aria-pressed="false">1:00</button><button type="button" class="slot" aria-pressed="false">3:30</button></div>' +
       '<span class="spec-btn">Request time</span><small class="spec-note">Demo only. Tap a time.</small></div>'
   },
   {
