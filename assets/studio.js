@@ -32,6 +32,17 @@
 
   var TOTAL = pad(PIECES.length);
 
+  /* Wrap each letter so Motion can animate them; screen readers get the plain title. */
+  function splitLetters(text) {
+    var i = 0;
+    var words = text.split(" ").map(function (w) {
+      return '<span class="word">' + w.split("").map(function (ch) {
+        return '<span class="ch" style="--i:' + (i++) + '">' + ch + "</span>";
+      }).join("") + "</span>";
+    }).join(" ");
+    return '<span class="sr-only">' + text + '</span><span class="letters" aria-hidden="true">' + words + "</span>";
+  }
+
   /* ---------- index page: hero tiles, marquee, piece sections ---------- */
   function renderIndex() {
     var list = document.getElementById("piece-list");
@@ -57,7 +68,8 @@
         '<div class="piece-num" aria-hidden="true">' + pad(i + 1) + "</div>" +
         '<div class="piece-text">' +
         '<p class="kicker">Piece ' + pad(i + 1) + " of " + TOTAL + "</p>" +
-        "<h2>" + p.title + "</h2>" +
+        "<h2>" + (p.id === "hero" ? splitLetters(p.title) : p.title) + "</h2>" +
+        '<p class="motion-tag">Motion: ' + p.motion + "</p>" +
         "<p>" + p.short + "</p>" +
         '<ul class="piece-changes">' + changes + "</ul>" +
         '<div class="piece-actions">' +
@@ -198,14 +210,55 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+
+  /* Color section: dark tints of the Motion palette, blended by scroll. */
+  var COLOR_STOPS = ["#0E0E0E", "#33102A", "#1C2A06", "#0A2230", "#0E0E0E"];
+  function hexRgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function blendStops(stops, t) {
+    var seg = t * (stops.length - 1);
+    var i = Math.min(Math.floor(seg), stops.length - 2);
+    var f = seg - i, a = hexRgb(stops[i]), b = hexRgb(stops[i + 1]);
+    return "rgb(" + a.map(function (v, k) { return Math.round(v + (b[k] - v) * f); }).join(",") + ")";
+  }
+
+  /* Booking section: 3D tilt toward the cursor, button pulled like a magnet. */
+  function setupTilt() {
+    var demo = document.querySelector("#piece-booking .piece-demo");
+    if (!demo) return;
+    demo.addEventListener("pointermove", function (e) {
+      if (current !== "motion" || reduceMotion.matches || e.pointerType === "touch") return;
+      var r = demo.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      demo.style.setProperty("--ry", (x * 16).toFixed(2) + "deg");
+      demo.style.setProperty("--rx", (y * -16).toFixed(2) + "deg");
+      var btn = demo.querySelector(".spec-btn");
+      if (btn) {
+        var b = btn.getBoundingClientRect();
+        var dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2);
+        var near = Math.hypot(dx, dy) < 140;
+        btn.style.setProperty("--mx", (near ? dx * 0.35 : 0).toFixed(1) + "px");
+        btn.style.setProperty("--my", (near ? dy * 0.35 : 0).toFixed(1) + "px");
+      }
+    });
+    demo.addEventListener("pointerleave", function () {
+      ["--rx", "--ry"].forEach(function (v) { demo.style.removeProperty(v); });
+      var btn = demo.querySelector(".spec-btn");
+      if (btn) { btn.style.removeProperty("--mx"); btn.style.removeProperty("--my"); }
+    });
+  }
+
   var ticking = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () {
       ticking = false;
+      var colorSec = document.getElementById("piece-color");
       if (current !== "motion" || reduceMotion.matches) {
         root.style.removeProperty("--scroll");
+        if (colorSec) colorSec.style.removeProperty("background-color");
         return;
       }
       var max = document.documentElement.scrollHeight - innerHeight;
@@ -213,8 +266,16 @@
       document.querySelectorAll(".piece").forEach(function (sec) {
         var r = sec.getBoundingClientRect();
         var p = 1 - (r.top + r.height) / (innerHeight + r.height);
-        sec.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3));
+        sec.style.setProperty("--p", clamp01(p).toFixed(3));
+        if (sec.id === "piece-services") {
+          var span = r.height - innerHeight;
+          sec.style.setProperty("--pin", (span > 0 ? clamp01(-r.top / span) : 0).toFixed(3));
+        }
       });
+      if (colorSec) {
+        var cp = parseFloat(colorSec.style.getPropertyValue("--p")) || 0;
+        colorSec.style.backgroundColor = blendStops(COLOR_STOPS, cp);
+      }
     });
   }
   addEventListener("scroll", onScroll, { passive: true });
@@ -224,4 +285,5 @@
   renderPiece();
   applyStyle(current);
   setupReveals();
+  setupTilt();
 })();

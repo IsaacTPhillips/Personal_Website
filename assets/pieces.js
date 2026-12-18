@@ -36,7 +36,7 @@ window.STYLE_ORDER = ["simple", "vibe", "modern", "motion"];
 
 window.PIECES = [
   {
-    id: "hero",
+    id: "hero", motion: "Letter-by-letter rise and a curtain reveal",
     title: "First impression",
     short: "The top of your homepage. Visitors decide in a few seconds whether to stay, so it has to say who you are and what to do next.",
     long: [
@@ -52,7 +52,7 @@ window.PIECES = [
       '<span class="spec-btn">Book now</span></div></div>'
   },
   {
-    id: "navigation",
+    id: "navigation", motion: "Slide-in with a staggered drop",
     title: "Navigation",
     short: "The menu that gets people where they want to go. On phones it has to work with one thumb.",
     long: [
@@ -65,7 +65,7 @@ window.PIECES = [
       '<div class="spec-phone"><div class="spec-navbar small"><b>Logo</b><span class="burger"><i></i><i></i><i></i></span></div><div class="spec-lines"><i></i><i></i><i></i></div></div></div>'
   },
   {
-    id: "typography",
+    id: "typography", motion: "Scroll-scrubbed scale and letter spacing",
     title: "Typography",
     short: "The fonts and how they are sized. Type carries your personality before anyone reads a word.",
     long: [
@@ -79,7 +79,7 @@ window.PIECES = [
       '<span class="spec-fonts"><span data-font="display"></span> + <span data-font="body"></span></span></div></div>'
   },
   {
-    id: "color",
+    id: "color", motion: "Scroll-driven color shift and wipe-up swatches",
     title: "Color and brand",
     short: "Your palette and logo. Color is how people recognize you before they read your name.",
     long: [
@@ -90,7 +90,7 @@ window.PIECES = [
     demo: '<div class="spec spec-color"><div class="spec-swatches"></div></div>'
   },
   {
-    id: "services",
+    id: "services", motion: "Pinned horizontal scroll",
     title: "Services and menu",
     short: "What you sell and what it costs. The section customers come back to most.",
     long: [
@@ -104,7 +104,7 @@ window.PIECES = [
       '<div class="spec-card"><span class="spec-thumb"></span><b>Sample service</b><span>From $00</span></div></div>'
   },
   {
-    id: "booking",
+    id: "booking", motion: "3D tilt and a magnetic button",
     title: "Booking and contact",
     short: "The moment a visitor becomes a customer. Booking, ordering or asking for a quote should take less than a minute.",
     long: [
@@ -119,7 +119,7 @@ window.PIECES = [
       '<span class="spec-btn">Request time</span><small class="spec-note">Demo only. Tap a time.</small></div>'
   },
   {
-    id: "trust",
+    id: "trust", motion: "Typewriter text and a spring pop",
     title: "Reviews and trust",
     short: "Proof that you are real and good at what you do. Reviews, years in business and credentials.",
     long: [
@@ -128,7 +128,7 @@ window.PIECES = [
     ],
     changes: ["Which reviews to feature", "Badges: licensed, insured, years in business", "Placement near the booking step", "Photos of your work"],
     demo:
-      '<div class="spec spec-trust"><div class="spec-review"><span class="stars">&#9734;&#9734;&#9734;&#9734;&#9734;</span>' +
+      '<div class="spec spec-trust"><div class="spec-review"><span class="stars"><i>&#9734;</i><i>&#9734;</i><i>&#9734;</i><i>&#9734;</i><i>&#9734;</i></span>' +
       '<span class="spec-p">Your real customer review goes here.</span><b>Customer name</b></div>' +
       '<div class="spec-badges"><span>Licensed</span><span>Insured</span><span>Since 19XX</span></div></div>'
   }
