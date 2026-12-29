@@ -1,0 +1,468 @@
+/* =====================================================
+   LUXE: emerald and gold, Art Deco.
+   Centered, symmetrical compositions; thin gold double rules,
+   chamfered menu-card panels, sunburst hero, roman numerals.
+   Slow, calm motion only. Every rule is scoped to luxe.
+   Contrast (WCAG): ivory #F4EDE0 on #0F2A22 14.1:1, on #163A2F 11.6:1;
+   muted #C2B8A3 on #0F2A22 7.7:1, on #163A2F 6.3:1;
+   gold #C9A55C on #0F2A22 6.5:1, on #163A2F 5.4:1;
+   #0F2A22 on gold 6.5:1; ivory on garnet #7A2E3A 7.8:1;
+   error #F2A7A0 on #0F2A22 7.1:1, on #163A2F 5.8:1.
+   ===================================================== */
+
+html[data-style="luxe"] {
+  --bg: #0F2A22; --fg: #F4EDE0; --muted: #C2B8A3; --line: rgba(201, 165, 92, .38);
+  --card: #163A2F; --accent: #C9A55C; --accent-fg: #0F2A22; --accent2: #E3CFA4; --accent-ink: #C9A55C;
+  --font-d: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --font-b: "Jost", "Futura", system-ui, sans-serif;
+  --radius: 0px;
+  --gold: #C9A55C; --gold-soft: rgba(201, 165, 92, .16); --garnet: #7A2E3A; --ivory: #F4EDE0;
+  --ch: 22px;
+  --ease-luxe: cubic-bezier(.22, .61, .36, 1);
+  color-scheme: dark;
+}
+/* the stage on piece.html overrides --accent inline; let the ink follow it there */
+html[data-style="luxe"] [data-stage] { --accent-ink: var(--accent); }
+
+html[data-style="luxe"] body {
+  font-weight: 400; letter-spacing: .01em;
+  background:
+    radial-gradient(80rem 40rem at 50% -10%, rgba(201, 165, 92, .07), transparent 70%),
+    var(--bg);
+}
+html[data-style="luxe"] ::selection { background: var(--gold); color: var(--bg); }
+html[data-style="luxe"] h1, html[data-style="luxe"] h2, html[data-style="luxe"] h3 { font-weight: 400; letter-spacing: -.005em; line-height: 1.08; }
+html[data-style="luxe"] :focus-visible { outline: 2px solid var(--accent2); outline-offset: 4px; }
+html[data-style="luxe"] .kicker {
+  font-family: var(--font-b); font-weight: 500; font-size: .72rem; letter-spacing: .32em;
+  text-transform: uppercase; color: var(--gold);
+}
+html[data-style="luxe"] .skip { color: var(--bg); }
+
+/* Diamond ornament: a gold diamond between two fading rules */
+html[data-style="luxe"] .intro::before,
+html[data-style="luxe"] .contact::before,
+html[data-style="luxe"] .footer::before {
+  content: "\25C6"; display: block; width: min(16rem, 70%); margin: 0 auto 1.6rem;
+  text-align: center; font-size: .7rem; line-height: 1; color: var(--gold);
+  background:
+    linear-gradient(to right, transparent, var(--gold)) left center / 44% 1px no-repeat,
+    linear-gradient(to left, transparent, var(--gold)) right center / 44% 1px no-repeat;
+}
+
+/* ---------- top bar and switcher ---------- */
+html[data-style="luxe"] .topbar {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  border-bottom: 3px double rgba(201, 165, 92, .55);
+  justify-content: center;
+}
+html[data-style="luxe"] .brand-mark { transform: rotate(45deg) scale(.78); gap: 2px; }
+html[data-style="luxe"] .brand-mark i { background: transparent; border: 1px solid var(--gold); border-radius: 0; transition: transform .8s var(--ease-luxe); }
+html[data-style="luxe"] .brand-mark i:nth-child(1), html[data-style="luxe"] .brand-mark i:nth-child(4) { background: var(--gold); }
+html[data-style="luxe"] .brand-mark i:nth-child(2) { background: var(--garnet); }
+html[data-style="luxe"] .topnav a {
+  font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; color: var(--muted);
+  transition: color .5s ease;
+}
+html[data-style="luxe"] .topnav a:hover { color: var(--gold); }
+html[data-style="luxe"] .switcher {
+  border: 1px solid var(--line); border-radius: 0; background: transparent; padding: .2rem;
+}
+html[data-style="luxe"] .switcher-label { color: var(--gold); letter-spacing: .28em; font-size: .66rem; }
+html[data-style="luxe"] .switcher button {
+  font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; border-radius: 0;
+  color: var(--fg); padding: .5rem .75rem; transition: background-color .5s ease, color .5s ease;
+}
+html[data-style="luxe"] .switcher button:hover { background: var(--gold-soft); }
+html[data-style="luxe"] [data-set-style="luxe"] { background: var(--gold); color: var(--bg); }
+html[data-style="luxe"] [data-set-style="luxe"]:hover { background: #E3CFA4; }
+
+/* ---------- buttons: gold with a detached hairline frame ---------- */
+html[data-style="luxe"] .btn {
+  font-family: var(--font-b); font-weight: 500; font-size: .76rem; letter-spacing: .24em; text-transform: uppercase;
+  padding: calc(.95rem * var(--space)) calc(1.7rem * var(--space));
+  border-radius: var(--radius); border: 1px solid var(--gold); color: var(--fg); background: transparent;
+  transition: background-color .6s ease, color .6s ease, box-shadow .6s ease;
+}
+html[data-style="luxe"] .btn:hover, html[data-style="luxe"] .btn:active { transform: none; }
+html[data-style="luxe"] .btn-primary {
+  background: var(--gold); color: var(--bg); border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px rgba(201, 165, 92, .7);
+}
+html[data-style="luxe"] .btn-primary:hover { background: #E3CFA4; border-color: #E3CFA4; }
+html[data-style="luxe"] .btn-ghost:hover { background: var(--gold-soft); }
+html[data-style="luxe"] .btn:focus-visible { outline-offset: 7px; }
+
+/* ---------- hero: a framed deco poster with a sunburst ---------- */
+html[data-style="luxe"] .hero {
+  max-width: 1100px; margin: clamp(1rem, 3vw, 2.5rem) auto 0;
+  margin-inline: max(clamp(.75rem, 3vw, 2.5rem), calc((100% - 1100px) / 2));
+  padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem);
+  text-align: center; overflow: hidden; isolation: isolate;
+  border: 1px solid rgba(201, 165, 92, .6);
+  background:
+    radial-gradient(ellipse 75% 85% at 50% 100%, transparent 0%, transparent 35%, var(--bg) 78%),
+    repeating-conic-gradient(from -90deg at 50% 100%, rgba(201, 165, 92, .13) 0deg 1.2deg, transparent 1.2deg 7.5deg),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(201, 165, 92, .14), transparent 70%),
+    var(--bg);
+}
+/* inner frame */
+html[data-style="luxe"] .hero::before {
+  content: ""; position: absolute; inset: 10px; border: 1px solid rgba(201, 165, 92, .28);
+  pointer-events: none; z-index: -1;
+}
+/* stepped gold corner brackets */
+html[data-style="luxe"] .hero::after {
+  content: ""; position: absolute; inset: 18px; pointer-events: none; z-index: -1;
+  --g: rgba(201, 165, 92, .85);
+  background:
+    linear-gradient(var(--g), var(--g)) top left / 2.4rem 1px,
+    linear-gradient(var(--g), var(--g)) top left / 1px 2.4rem,
+    linear-gradient(var(--g), var(--g)) top right / 2.4rem 1px,
+    linear-gradient(var(--g), var(--g)) top right / 1px 2.4rem,
+    linear-gradient(var(--g), var(--g)) bottom left / 2.4rem 1px,
+    linear-gradient(var(--g), var(--g)) bottom left / 1px 2.4rem,
+    linear-gradient(var(--g), var(--g)) bottom right / 2.4rem 1px,
+    linear-gradient(var(--g), var(--g)) bottom right / 1px 2.4rem;
+  background-repeat: no-repeat;
+}
+html[data-style="luxe"] .hero-text { position: relative; }
+html[data-style="luxe"] .hero .kicker { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1.8rem; }
+html[data-style="luxe"] .hero .kicker::before,
+html[data-style="luxe"] .hero .kicker::after { content: ""; flex: 0 1 3rem; height: 1px; background: var(--gold); }
+html[data-style="luxe"] .hero-title {
+  font-size: clamp(2.5rem, 7vw, 5.4rem); font-weight: 400; line-height: 1.02; letter-spacing: -.01em;
+  margin: 0 auto .5em; max-width: 16ch;
+}
+html[data-style="luxe"] .hero-title span { display: block; }
+html[data-style="luxe"] .hero-title span:nth-child(2) {
+  font-style: italic; color: var(--gold); font-size: 1.18em; margin: .04em 0 .02em;
+}
+html[data-style="luxe"] .hero-title span:nth-child(3) {
+  font-family: var(--font-b); font-weight: 300; font-size: .36em; letter-spacing: .34em;
+  text-transform: uppercase; margin-top: .9em; color: var(--fg);
+}
+html[data-style="luxe"] .hero-lede { margin-inline: auto; color: var(--muted); font-weight: 300; font-size: 1.15rem; max-width: 36rem; line-height: 1.7; }
+html[data-style="luxe"] .hero-actions { justify-content: center; gap: 1.25rem; margin: 2.25rem 0 1.5rem; }
+html[data-style="luxe"] .style-now { color: var(--muted); font-size: .9rem; max-width: 34rem; margin-inline: auto; }
+html[data-style="luxe"] .style-now b { color: var(--gold); font-family: var(--font-d); font-style: italic; font-weight: 400; font-size: 1.1em; }
+
+/* the four piece names as an engraved plaque */
+html[data-style="luxe"] .hero-bento {
+  position: relative; display: flex; justify-content: center; flex-wrap: wrap;
+  margin: 2.75rem auto 0; max-width: 62rem;
+  border-top: 3px double rgba(201, 165, 92, .6); border-bottom: 3px double rgba(201, 165, 92, .6);
+  padding: .9rem 0;
+}
+html[data-style="luxe"] .tile {
+  display: flex; align-items: baseline; gap: .5rem; padding: .2rem .8rem;
+  font-size: .66rem; letter-spacing: .2em; white-space: nowrap; text-transform: uppercase; color: var(--fg);
+}
+html[data-style="luxe"] .tile + .tile::before { content: "\25C6"; color: var(--gold); font-size: .55rem; margin-right: .8rem; letter-spacing: 0; }
+html[data-style="luxe"] .tile span { font-family: var(--font-d); font-style: italic; font-size: 1rem; letter-spacing: 0; color: var(--gold); text-transform: none; }
+
+/* ---------- marquee: a slow gold ribbon ---------- */
+html[data-style="luxe"] .marquee {
+  display: block; overflow: hidden; margin-top: clamp(2.5rem, 5vw, 4rem);
+  background: var(--card); color: var(--fg);
+  border-top: 3px double rgba(201, 165, 92, .55); border-bottom: 3px double rgba(201, 165, 92, .55);
+}
+html[data-style="luxe"] .marquee-track { display: flex; width: max-content; animation: marquee 120s linear infinite; }
+html[data-style="luxe"] .marquee span {
+  display: inline-flex; align-items: center; white-space: nowrap; padding: .8rem 0 .8rem 2.5rem;
+  font-family: var(--font-d); font-style: italic; font-size: 1.3rem;
+}
+html[data-style="luxe"] .marquee span::after { content: "\25C6"; font-style: normal; font-size: .55rem; color: var(--gold); margin-left: 2.5rem; }
+
+/* ---------- intro ---------- */
+html[data-style="luxe"] .intro { text-align: center; padding-top: clamp(4rem, 8vw, 6rem); padding-bottom: 2.5rem; max-width: 900px; }
+html[data-style="luxe"] .intro h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+html[data-style="luxe"] .intro p { margin-inline: auto; font-weight: 300; font-size: 1.1rem; }
+
+/* ---------- pieces: chamfered menu cards with a garnet medallion ---------- */
+html[data-style="luxe"] .piece-list { max-width: 1100px; display: grid; gap: 2.75rem; padding-bottom: 2rem; }
+html[data-style="luxe"] .piece {
+  --G: rgba(201, 165, 92, .6);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center;
+  padding: 6.25rem clamp(1.5rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
+  border: 1px solid var(--G);
+  background-color: var(--card);
+  background-image:
+    linear-gradient(to bottom right, transparent 49%, var(--G) 50%, var(--G) calc(50% + 1px), transparent calc(50% + 1.5px)),
+    linear-gradient(to bottom left, transparent 49%, var(--G) 50%, var(--G) calc(50% + 1px), transparent calc(50% + 1.5px)),
+    linear-gradient(to top right, transparent 49%, var(--G) 50%, var(--G) calc(50% + 1px), transparent calc(50% + 1.5px)),
+    linear-gradient(to top left, transparent 49%, var(--G) 50%, var(--G) calc(50% + 1px), transparent calc(50% + 1.5px)),
+    linear-gradient(to bottom, transparent, rgba(201, 165, 92, .4) 20%, rgba(201, 165, 92, .4) 80%, transparent);
+  background-size: var(--ch) var(--ch), var(--ch) var(--ch), var(--ch) var(--ch), var(--ch) var(--ch), 1px 62%;
+  background-position: top left, top right, bottom left, bottom right, 50% 62%;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  clip-path: polygon(var(--ch) 0, calc(100% - var(--ch)) 0, 100% var(--ch), 100% calc(100% - var(--ch)), calc(100% - var(--ch)) 100%, var(--ch) 100%, 0 calc(100% - var(--ch)), 0 var(--ch));
+}
+html[data-style="luxe"] .piece::before {
+  content: ""; position: absolute; inset: 12px; border: 1px solid rgba(201, 165, 92, .16); pointer-events: none;
+}
+html[data-style="luxe"] .piece-text, html[data-style="luxe"] .piece-demo { position: relative; }
+html[data-style="luxe"] .piece-text { text-align: center; }
+html[data-style="luxe"] .piece-num {
+  display: block; position: absolute; top: 1.9rem; left: 50%; width: 2.9rem; height: 2.9rem;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--garnet); border: 1px solid var(--gold);
+  box-shadow: 0 0 0 5px var(--card), 0 0 0 6px rgba(201, 165, 92, .55);
+  font-size: 0; color: var(--ivory);
+}
+html[data-style="luxe"] .piece-num::after {
+  position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(-45deg);
+  font-family: var(--font-d); font-style: italic; font-size: 1.05rem; line-height: 1; letter-spacing: .02em;
+}
+html[data-style="luxe"] #piece-hero .piece-num::after { content: "I"; }
+html[data-style="luxe"] #piece-navigation .piece-num::after { content: "II"; }
+html[data-style="luxe"] #piece-typography .piece-num::after { content: "III"; }
+html[data-style="luxe"] #piece-color .piece-num::after { content: "IV"; }
+html[data-style="luxe"] #piece-services .piece-num::after { content: "V"; }
+html[data-style="luxe"] #piece-booking .piece-num::after { content: "VI"; }
+html[data-style="luxe"] #piece-trust .piece-num::after { content: "VII"; }
+html[data-style="luxe"] .piece h2 { font-size: clamp(2rem, 3.8vw, 2.9rem); }
+/* a gold rule under each title that draws itself in */
+html[data-style="luxe"] .piece h2::after {
+  content: ""; display: block; width: 4.5rem; height: 1px; margin: .55em auto 0; background: var(--gold);
+}
+html[data-style="luxe"] .piece-text > p { margin-inline: auto; font-weight: 300; font-size: 1.05rem; line-height: 1.75; max-width: 30rem; }
+html[data-style="luxe"] .piece-changes {
+  list-style: none; padding: 0; margin: 0 auto 2rem; max-width: 30rem;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.1rem;
+  font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
+}
+html[data-style="luxe"] .piece-changes li { margin: 0; display: inline-block; }
+html[data-style="luxe"] .piece-changes li::before { content: "\25C6"; color: var(--gold); font-size: .5rem; letter-spacing: 0; margin-right: .6rem; vertical-align: .2em; }
+html[data-style="luxe"] .piece-actions { justify-content: center; gap: 1.25rem; }
+
+/* ---------- specimens ---------- */
+html[data-style="luxe"] .spec {
+  position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 0 0 4px var(--card), 0 0 0 5px rgba(201, 165, 92, .22);
+  padding: calc(1.6rem * var(--space));
+}
+html[data-style="luxe"] .stage .spec { box-shadow: 0 0 0 4px var(--card), 0 0 0 5px rgba(201, 165, 92, .22); }
+html[data-style="luxe"] .spec-h { font-family: var(--font-d); font-weight: 400; font-size: 1.7rem; }
+html[data-style="luxe"] .spec-kicker { color: var(--accent-ink); letter-spacing: .3em; font-size: .68rem; font-weight: 500; }
+html[data-style="luxe"] .spec-p { font-weight: 300; }
+html[data-style="luxe"] .spec-btn {
+  font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 500;
+  padding: calc(.7rem * var(--space)) calc(1.3rem * var(--space));
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--accent);
+}
+html[data-style="luxe"] .spec-bar { justify-content: center; gap: .6rem; }
+html[data-style="luxe"] .spec-bar i { width: .45rem; height: .45rem; border-radius: 0; transform: rotate(45deg); background: var(--accent-ink); opacity: .7; }
+
+html[data-style="luxe"] .spec-hero { text-align: center; }
+html[data-style="luxe"] .spec-hero-body {
+  justify-items: center; padding: calc(2rem * var(--space)) calc(1rem * var(--space));
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 100%, transparent 30%, var(--bg) 75%),
+    repeating-conic-gradient(from -90deg at 50% 100%, color-mix(in srgb, var(--accent) 16%, transparent) 0deg 1.5deg, transparent 1.5deg 9deg);
+}
+html[data-style="luxe"] .spec-hero .spec-h { font-style: italic; font-size: 2rem; }
+html[data-style="luxe"] .spec-hero .spec-btn { justify-self: center; margin-top: .4rem; }
+
+html[data-style="luxe"] .spec-navbar { border-color: var(--line); border-radius: var(--radius); gap: .5rem 1.2rem; }
+html[data-style="luxe"] .spec-navbar b { font-family: var(--font-d); font-style: italic; font-weight: 400; font-size: 1.15rem; color: var(--accent-ink); }
+html[data-style="luxe"] .spec-navbar span { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; }
+html[data-style="luxe"] .spec-navbar em { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; }
+html[data-style="luxe"] .spec-phone { border: 1px solid var(--accent-ink); box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--line); padding: .7rem; }
+html[data-style="luxe"] .burger i { background: var(--accent-ink); height: 1px; }
+html[data-style="luxe"] .spec-lines i { background: rgba(201, 165, 92, .22); border-radius: 0; height: 1px; margin: .35rem 0; }
+
+html[data-style="luxe"] .spec-type { text-align: left; }
+html[data-style="luxe"] .spec-aa { font-family: var(--font-d); font-style: italic; font-weight: 400; font-size: 5.2rem; color: var(--accent-ink); padding-right: 1.2rem; border-right: 1px solid var(--line); }
+html[data-style="luxe"] .spec-type .spec-h { font-size: 1.6rem; }
+html[data-style="luxe"] .spec-fonts { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-ink); }
+
+/* swatches: stepped ziggurat tops */
+html[data-style="luxe"] .spec-swatches { gap: .7rem; }
+html[data-style="luxe"] .sw {
+  min-height: 8.5rem; border-color: rgba(201, 165, 92, .5); border-radius: var(--radius); padding: .35rem;
+  clip-path: polygon(0 14%, 18% 14%, 18% 7%, 34% 7%, 34% 0, 66% 0, 66% 7%, 82% 7%, 82% 14%, 100% 14%, 100% 100%, 0 100%);
+}
+html[data-style="luxe"] .sw b, html[data-style="luxe"] .sw code {
+  background: rgba(15, 42, 34, .9); color: var(--ivory); border-radius: 0; font-size: .64rem; padding: .1rem .35rem;
+}
+html[data-style="luxe"] .sw b { font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+
+html[data-style="luxe"] .spec-services { gap: calc(1rem * var(--space)); }
+html[data-style="luxe"] .spec-card { text-align: center; gap: .45rem; justify-items: center; }
+html[data-style="luxe"] .spec-card b { font-family: var(--font-d); font-weight: 400; font-style: italic; font-size: 1.1rem; }
+html[data-style="luxe"] .spec-card span:not(.spec-thumb) { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-ink); }
+html[data-style="luxe"] .spec-thumb {
+  width: 100%; border: 1px solid var(--line); border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 50% 100%, transparent 18%, color-mix(in srgb, var(--accent) 22%, var(--card)) 19%, transparent 20%),
+    repeating-conic-gradient(from -90deg at 50% 100%, color-mix(in srgb, var(--accent) 28%, transparent) 0deg 3deg, transparent 3deg 12deg),
+    var(--card);
+}
+
+html[data-style="luxe"] .spec-booking { justify-items: center; text-align: center; }
+html[data-style="luxe"] .spec-field {
+  width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--accent-ink); border-radius: 0;
+  padding: .55rem .2rem; font-weight: 300;
+}
+html[data-style="luxe"] .spec-slots { justify-content: center; gap: .6rem; }
+html[data-style="luxe"] .slot {
+  font-family: var(--font-d); font-size: 1.05rem; color: var(--fg);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: .45rem 1rem;
+  transition: background-color .5s ease, color .5s ease, border-color .5s ease;
+}
+html[data-style="luxe"] .slot:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+html[data-style="luxe"] .slot.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+html[data-style="luxe"] .spec-booking .spec-btn { justify-self: center; }
+html[data-style="luxe"] .spec-note { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
+
+html[data-style="luxe"] .spec-trust { justify-items: center; text-align: center; }
+html[data-style="luxe"] .spec-review {
+  position: relative; width: 100%; justify-items: center; gap: .6rem;
+  border: 3px double var(--line); border-radius: var(--radius); padding: 2.4rem 1.25rem 1.4rem;
+}
+html[data-style="luxe"] .spec-review::before {
+  content: "\201C"; position: absolute; top: -.1rem; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-d); font-size: 3.6rem; line-height: 1; color: var(--accent-ink);
+}
+html[data-style="luxe"] .spec-review .stars { order: 3; font-size: .9rem; letter-spacing: .45em; }
+html[data-style="luxe"] .stars i { font-style: normal; }
+html[data-style="luxe"] .spec-review .spec-p { font-family: var(--font-d); font-style: italic; font-size: 1.25rem; color: var(--fg); }
+html[data-style="luxe"] .spec-review b { font-size: .7rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+html[data-style="luxe"] .spec-badges { justify-content: center; }
+html[data-style="luxe"] .spec-badges span {
+  border-color: var(--accent-ink); border-radius: var(--radius);
+  font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; padding: .35rem .8rem;
+}
+
+/* ---------- demos ---------- */
+html[data-style="luxe"] .demos { text-align: center; max-width: 1100px; }
+html[data-style="luxe"] .demo-card { border-color: var(--line); border-radius: 0; background: var(--card); box-shadow: inset 0 0 0 8px var(--card), inset 0 0 0 9px rgba(201, 165, 92, .2); padding: 2rem 1.5rem; }
+html[data-style="luxe"] .demo-card h3 { font-weight: 400; font-style: italic; font-size: 1.35rem; }
+html[data-style="luxe"] .demo-tag { color: var(--gold); letter-spacing: .3em; font-size: .68rem; font-weight: 500; }
+
+/* ---------- contact ---------- */
+html[data-style="luxe"] .contact { text-align: center; max-width: 900px; padding-top: clamp(4rem, 8vw, 6rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
+html[data-style="luxe"] .contact h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+html[data-style="luxe"] .contact > p { margin-inline: auto; font-weight: 300; font-size: 1.08rem; }
+html[data-style="luxe"] .contact-form {
+  margin: 2.5rem auto 0; max-width: 48rem; gap: 1.4rem 1.6rem;
+  padding: clamp(1.75rem, 5vw, 3rem);
+  background: var(--card); border: 1px solid rgba(201, 165, 92, .55);
+  box-shadow: inset 0 0 0 9px var(--card), inset 0 0 0 10px rgba(201, 165, 92, .2);
+}
+html[data-style="luxe"] .field label {
+  font-weight: 500; font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold);
+}
+html[data-style="luxe"] .opt-label { color: var(--muted); letter-spacing: .1em; text-transform: none; }
+html[data-style="luxe"] .field input, html[data-style="luxe"] .field select, html[data-style="luxe"] .field textarea {
+  background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 0;
+  padding: .8rem .9rem; font-weight: 400;
+  transition: border-color .5s ease, box-shadow .5s ease;
+}
+html[data-style="luxe"] .field select option { background: var(--card); color: var(--fg); }
+html[data-style="luxe"] .field input:hover, html[data-style="luxe"] .field select:hover, html[data-style="luxe"] .field textarea:hover { border-color: rgba(201, 165, 92, .7); }
+html[data-style="luxe"] .field input:focus, html[data-style="luxe"] .field select:focus, html[data-style="luxe"] .field textarea:focus {
+  outline: none; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 0 4px rgba(227, 207, 164, .22);
+}
+html[data-style="luxe"] .field [aria-invalid="true"] { border-color: #F2A7A0; box-shadow: 0 0 0 1px #F2A7A0; }
+html[data-style="luxe"] .form-actions { justify-content: center; flex-direction: column; gap: 1.4rem; padding-top: .6rem; }
+html[data-style="luxe"] .contact .form-status { font-weight: 400; font-size: .98rem; text-align: center; }
+html[data-style="luxe"] .contact .form-status:empty { display: none; }
+html[data-style="luxe"] .contact .form-status.is-ok { color: var(--fg); }
+html[data-style="luxe"] .contact .form-status.is-ok::before { content: "\25C6  "; color: var(--gold); }
+html[data-style="luxe"] .contact .form-status.is-error { color: #F2A7A0; }
+
+/* ---------- footer ---------- */
+html[data-style="luxe"] .footer {
+  border-top: 3px double rgba(201, 165, 92, .55); padding: 2.5rem clamp(1rem, 4vw, 2.5rem) 3rem;
+  font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); line-height: 1.9;
+}
+html[data-style="luxe"] .footer::before { margin-bottom: 1.2rem; }
+html[data-style="luxe"] .footer p { margin: 0; }
+
+/* ---------- piece detail page ---------- */
+html[data-style="luxe"] .detail { max-width: 1100px; }
+html[data-style="luxe"] .detail-head { max-width: 46rem; margin: 0 auto; text-align: center; padding-top: clamp(3rem, 7vw, 5rem); }
+html[data-style="luxe"] .detail-head h1::after { content: "\25C6"; display: block; width: min(16rem, 70%); margin: .5em auto 0; font-family: var(--font-b); font-style: normal; font-size: .7rem; line-height: 1; color: var(--gold); background: linear-gradient(to right, transparent, var(--gold)) left center / 44% 1px no-repeat, linear-gradient(to left, transparent, var(--gold)) right center / 44% 1px no-repeat; }
+html[data-style="luxe"] .back {
+  font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem;
+  transition: color .5s ease;
+}
+html[data-style="luxe"] .back:hover { color: var(--fg); }
+html[data-style="luxe"] .detail-head h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); font-style: italic; }
+html[data-style="luxe"] .detail-long p { font-weight: 300; line-height: 1.75; }
+html[data-style="luxe"] .detail-body { gap: clamp(2rem, 5vw, 4rem); padding-top: 3rem; }
+html[data-style="luxe"] .detail-changes { padding-top: 1rem; }
+html[data-style="luxe"] .detail-changes h2, html[data-style="luxe"] .customize h2 { font-size: 1.9rem; font-style: italic; }
+html[data-style="luxe"] .detail-changes h2::after { content: ""; display: block; width: 3.5rem; height: 1px; margin-top: .55em; background: var(--gold); }
+html[data-style="luxe"] .detail-changes ul { list-style: none; padding: 0; margin: 0 0 1.75rem; }
+html[data-style="luxe"] .detail-changes li { display: flex; gap: .8rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px solid rgba(201, 165, 92, .2); }
+html[data-style="luxe"] .detail-changes li::before { content: "\25C6"; color: var(--gold); font-size: .55rem; flex: none; transform: translateY(-.15em); }
+html[data-style="luxe"] .customize {
+  position: relative; padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: var(--card); border: 1px solid rgba(201, 165, 92, .55);
+  box-shadow: inset 0 0 0 9px var(--card), inset 0 0 0 10px rgba(201, 165, 92, .2);
+}
+html[data-style="luxe"] .customize-hint { font-weight: 300; }
+html[data-style="luxe"] .stage { margin: 1.75rem 5px 2rem; }
+html[data-style="luxe"] .opt { padding-top: 1rem; border-top: 1px solid rgba(201, 165, 92, .2); }
+html[data-style="luxe"] .opt legend { font-weight: 500; font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); float: left; width: 100%; margin-bottom: .75rem; }
+html[data-style="luxe"] .opt-row { clear: both; gap: .6rem 1.25rem; }
+html[data-style="luxe"] .opt input { accent-color: var(--gold); }
+html[data-style="luxe"] .opt-row label { font-size: .92rem; }
+html[data-style="luxe"] .chip { border-radius: 0; transform: rotate(45deg) scale(.85); border-color: var(--gold); }
+html[data-style="luxe"] .pager {
+  border-top: 3px double rgba(201, 165, 92, .5); border-bottom: 3px double rgba(201, 165, 92, .5); padding: 1.6rem 0;
+}
+html[data-style="luxe"] .pager a { font-family: var(--font-d); font-style: italic; font-size: 1.2rem; color: var(--fg); transition: color .5s ease; }
+html[data-style="luxe"] .pager a:hover { color: var(--gold); }
+html[data-style="luxe"] .piece-page .contact > .btn { margin-top: .5rem; }
+
+/* ---------- slow, graceful reveals ---------- */
+html[data-style="luxe"] .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1.4s var(--ease-luxe), transform 1.4s var(--ease-luxe); }
+html[data-style="luxe"] .reveal.in { opacity: 1; transform: none; }
+html[data-style="luxe"] .reveal h2::after { transform: scaleX(0); transition: transform 1.6s var(--ease-luxe) .45s; }
+html[data-style="luxe"] .reveal.in h2::after { transform: scaleX(1); }
+html[data-style="luxe"] .reveal .piece-num { opacity: 0; transition: opacity 1.6s ease .3s; }
+html[data-style="luxe"] .reveal.in .piece-num { opacity: 1; }
+html[data-style="luxe"] .hero-text { animation: luxe-fade 1.8s var(--ease-luxe) both; }
+html[data-style="luxe"] .hero-bento { animation: luxe-fade 1.8s var(--ease-luxe) .5s both; }
+@keyframes luxe-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- small screens ---------- */
+@media (max-width: 860px) {
+  html[data-style="luxe"] .piece { grid-template-columns: minmax(0, 1fr); background-size: var(--ch) var(--ch), var(--ch) var(--ch), var(--ch) var(--ch), var(--ch) var(--ch), 0 0; }
+  html[data-style="luxe"] .detail-changes { text-align: left; }
+}
+@media (max-width: 640px) {
+  html[data-style="luxe"] { --ch: 14px; }
+  html[data-style="luxe"] .switcher button { font-size: .66rem; letter-spacing: .06em; padding: .45rem .2rem; }
+  html[data-style="luxe"] .hero { padding: 3.25rem 1.4rem 2.25rem; }
+  html[data-style="luxe"] .hero::after { inset: 15px; }
+  html[data-style="luxe"] .hero-title span:nth-child(3) { letter-spacing: .2em; font-size: .4em; }
+  html[data-style="luxe"] .hero-actions { flex-direction: column; align-items: center; }
+  html[data-style="luxe"] .hero-bento { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 0; }
+  html[data-style="luxe"] .tile { justify-content: center; padding: .25rem .3rem; letter-spacing: .08em; font-size: .6rem; white-space: normal; text-align: left; }
+  html[data-style="luxe"] .hero-lede { font-size: 1.02rem; }
+  html[data-style="luxe"] .tile + .tile::before { display: none; }
+  html[data-style="luxe"] .piece-list { gap: 2rem; }
+  html[data-style="luxe"] .piece { padding: 5.5rem 1.25rem 2.25rem; }
+  html[data-style="luxe"] .piece::before { inset: 8px; }
+  html[data-style="luxe"] .piece-changes { font-size: .72rem; letter-spacing: .12em; }
+  html[data-style="luxe"] .piece-actions .btn { width: 100%; justify-content: center; }
+  html[data-style="luxe"] .spec-aa { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 .6rem; justify-self: start; }
+  html[data-style="luxe"] .spec-type .spec-aa { font-size: 4rem; }
+  html[data-style="luxe"] .contact-form { padding: 1.6rem 1.4rem; }
+  html[data-style="luxe"] .form-actions .btn { width: 100%; justify-content: center; }
+  html[data-style="luxe"] .pager { flex-direction: column; text-align: center; }
+  html[data-style="luxe"] .footer { letter-spacing: .14em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-style="luxe"] .reveal h2::after { transform: none !important; }
+  html[data-style="luxe"] .reveal .piece-num { opacity: 1 !important; }
+  html[data-style="luxe"] .hero-text, html[data-style="luxe"] .hero-bento { animation: none !important; opacity: 1; transform: none; }
+  html[data-style="luxe"] .marquee-track { animation: none !important; }
+}

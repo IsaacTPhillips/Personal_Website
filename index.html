@@ -4,18 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Isaac Phillips | Websites for local businesses</title>
-  <meta name="description" content="Websites for Bloomington-Normal businesses. See every piece of your site in four styles before you choose.">
+  <meta name="description" content="Websites for Bloomington-Normal businesses. See every piece of your site in six styles before you choose.">
   <link rel="canonical" href="https://isaacphillips.net/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="See your website four ways before you pick one">
+  <meta property="og:title" content="See your website six ways before you pick one">
+  <meta property="og:image" content="https://isaacphillips.net/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:description" content="Websites for Bloomington-Normal businesses. Switch styles and see every piece of your site.">
   <meta property="og:url" content="https://isaacphillips.net/">
-  <script>(function(){try{var s=new URLSearchParams(location.search).get("style")||localStorage.getItem("ip-style");if(["simple","vibe","modern","motion"].indexOf(s)>-1)document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
+  <script>(function(){try{var s=new URLSearchParams(location.search).get("style")||localStorage.getItem("ip-style");if(["simple","vibe","modern","motion","playful","luxe"].indexOf(s)>-1)document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%231C1B19%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Georgia,serif%22 font-size=%2228%22 text-anchor=%22middle%22 fill=%22%23FBFAF7%22%3EIP%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Allura&family=Mulish:wght@300;400;800&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Allura&family=Mulish:wght@300;400;800&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Grotesk:wght@400;500;700&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;800&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,700&family=Jost:wght@300;400;500&display=swap">
   <link rel="stylesheet" href="assets/studio.css">
+  <link rel="stylesheet" href="assets/style-playful.css">
+  <link rel="stylesheet" href="assets/style-luxe.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,6 +39,8 @@
       <button type="button" data-set-style="vibe" aria-pressed="false">Vibe-coded</button>
       <button type="button" data-set-style="modern" aria-pressed="false">Modern</button>
       <button type="button" data-set-style="motion" aria-pressed="false">Motion</button>
+      <button type="button" data-set-style="playful" aria-pressed="false">Playful</button>
+      <button type="button" data-set-style="luxe" aria-pressed="false">Luxe</button>
     </div>
   </header>
 
@@ -43,7 +51,7 @@
       <div class="glow glow-b" aria-hidden="true"></div>
       <div class="hero-text">
         <p class="kicker">Websites for Bloomington-Normal businesses</p>
-        <h1 class="hero-title"><span>See your website</span> <span>four ways</span> <span>before you pick one.</span></h1>
+        <h1 class="hero-title"><span>See your website</span> <span>six ways</span> <span>before you pick one.</span></h1>
         <p class="hero-lede">Every site is built from the same seven pieces. Switch the style at the top of the page. The words stay the same and everything else changes. Then open any piece to read more and customize it.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#pieces">See the seven pieces</a>
@@ -81,7 +89,45 @@
     <section class="contact" id="contact">
       <h2>Start a project</h2>
       <p>Tell us about your business and which style caught your eye. We will build a free preview of your homepage before you pay anything.</p>
-      <p class="placeholder-note">Contact details coming soon.</p>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="cf-name">Your name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="cf-business">Business name</label>
+          <input id="cf-business" name="business" type="text" autocomplete="organization" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="160">
+        </div>
+        <div class="field">
+          <label for="cf-phone">Phone <span class="opt-label">(optional)</span></label>
+          <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+        </div>
+        <div class="field">
+          <label for="cf-style">Style you liked</label>
+          <select id="cf-style" name="style_liked">
+            <option value="Simple">Simple</option>
+            <option value="Vibe-coded">Vibe-coded</option>
+            <option value="Modern">Modern</option>
+            <option value="Motion">Motion</option>
+            <option value="Playful">Playful</option>
+            <option value="Luxe">Luxe</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+        </div>
+        <div class="field field-wide">
+          <label for="cf-message">What does your business need?</label>
+          <textarea id="cf-message" name="message" rows="5" required maxlength="4000"></textarea>
+        </div>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="field-wide form-actions">
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </section>
   </main>
 
@@ -91,5 +137,6 @@
 
   <script src="assets/pieces.js"></script>
   <script src="assets/studio.js"></script>
+  <script src="assets/contact.js"></script>
 </body>
 </html>

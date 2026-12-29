@@ -1,4 +1,4 @@
-/* One source of truth for the seven website pieces and the four styles.
+/* One source of truth for the seven website pieces and the six styles.
    index.html and piece.html both render from this file. */
 
 window.STYLES = {
@@ -29,10 +29,24 @@ window.STYLES = {
     fonts: { display: "Anton", body: "DM Sans" },
     colors: [["Night", "#0E0E0E"], ["Bone", "#F2EDE4"], ["Lime", "#C6F432"], ["Flare", "#FF3D7F"], ["Smoke", "#2A2A2A"]],
     accents: [["Lime", "#C6F432"], ["Flare", "#FF3D7F"], ["Cyan", "#22D3EE"], ["Amber", "#FFB020"]]
+  },
+  playful: {
+    label: "Playful",
+    blurb: "Bright, bouncy and friendly. Chunky shapes, candy colors and stickers.",
+    fonts: { display: "Fredoka", body: "Nunito" },
+    colors: [["Cream", "#FFF4DE"], ["Tomato", "#FF5A3C"], ["Sunny", "#FFC83D"], ["Cobalt", "#2D5BFF"], ["Cocoa", "#2B1E16"]],
+    accents: [["Tomato", "#D23A22"], ["Cobalt", "#2D5BFF"], ["Grape", "#7B3FE4"], ["Leaf", "#1A7A42"]]
+  },
+  luxe: {
+    label: "Luxe",
+    blurb: "Deep green and gold, Art Deco lines and elegant type. Made for salons, spas and fine dining.",
+    fonts: { display: "Bodoni Moda", body: "Jost" },
+    colors: [["Emerald", "#0F2A22"], ["Forest", "#163A2F"], ["Gold", "#C9A55C"], ["Ivory", "#F4EDE0"], ["Garnet", "#7A2E3A"]],
+    accents: [["Gold", "#C9A55C"], ["Champagne", "#E3CFA4"], ["Rose gold", "#C98E7A"], ["Ivory", "#F4EDE0"]]
   }
 };
 
-window.STYLE_ORDER = ["simple", "vibe", "modern", "motion"];
+window.STYLE_ORDER = ["simple", "vibe", "modern", "motion", "playful", "luxe"];
 
 window.PIECES = [
   {

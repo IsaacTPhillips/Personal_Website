@@ -86,7 +86,7 @@ img { max-width: 100%; }
   transition: background-color .2s, color .2s;
 }
 .switcher button:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
-html[data-style="simple"] [data-set-style="simple"], html[data-style="vibe"] [data-set-style="vibe"], html[data-style="modern"] [data-set-style="modern"], html[data-style="motion"] [data-set-style="motion"] { background: var(--accent); color: var(--accent-fg); }
+html[data-style="simple"] [data-set-style="simple"], html[data-style="vibe"] [data-set-style="vibe"], html[data-style="modern"] [data-set-style="modern"], html[data-style="motion"] [data-set-style="motion"], html[data-style="playful"] [data-set-style="playful"], html[data-style="luxe"] [data-set-style="luxe"] { background: var(--accent); color: var(--accent-fg); }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -196,6 +196,30 @@ html[data-style="simple"] [data-set-style="simple"], html[data-style="vibe"] [da
 .demo-card p { color: var(--muted); margin: 0; }
 .demo-tag { display: inline-block; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-ink); margin-bottom: .6rem; }
 .contact p { max-width: 38rem; color: var(--muted); }
+
+/* ---------- contact form (shared; each style restyles it) ---------- */
+.contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; max-width: 46rem; margin-top: 2rem; text-align: left; }
+.field { display: grid; gap: .35rem; min-width: 0; }
+.field-wide { grid-column: 1 / -1; }
+.field label { font-weight: 600; font-size: .95rem; }
+.opt-label { font-weight: 400; color: var(--muted); }
+.field input, .field select, .field textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--fg);
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: .7rem .85rem; transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { resize: vertical; min-height: 8rem; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent2) 30%, transparent); }
+.field [aria-invalid="true"] { border-color: #C0392B; }
+.form-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.form-actions .btn[disabled] { opacity: .6; cursor: wait; }
+.contact .form-status { margin: 0; max-width: none; font-weight: 600; }
+.contact .form-status.is-ok { color: var(--fg); }
+.contact .form-status.is-error { color: #C0392B; }
+html[data-style="vibe"] .contact .form-status.is-error, html[data-style="motion"] .contact .form-status.is-error { color: #FF8A80; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+html[data-style="vibe"] .contact-form { margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) { .contact-form { grid-template-columns: 1fr; } }
 .footer { border-top: 1px solid var(--line); padding: 2rem clamp(1rem, 4vw, 2.5rem); color: var(--muted); font-size: .9rem; text-align: center; }
 
 /* ---------- piece detail page ---------- */
@@ -482,7 +506,7 @@ html[data-style="motion"] .reveal.in .piece-text { opacity: 1; transform: none; 
 @media (max-width: 860px) {
   html[data-style="vibe"] .piece,
   html[data-style="motion"] .piece,
-  .detail-body { grid-template-columns: 1fr; }
+  .detail-body { grid-template-columns: minmax(0, 1fr); }
   html[data-style="motion"] .piece:nth-child(even) .piece-demo { order: 0; }
   html[data-style="motion"] .piece { min-height: 0; padding-top: 4rem; padding-bottom: 4rem; }
   html[data-style="vibe"] .piece { padding: 2rem 1.25rem; }
@@ -498,9 +522,9 @@ html[data-style="motion"] .reveal.in .piece-text { opacity: 1; transform: none; 
   .topbar { gap: .4rem; padding-top: .5rem; padding-bottom: .5rem; }
   .brand-mark { width: 1.6rem; height: 1.6rem; }
   .topnav { display: none; }
-  .switcher { order: 3; width: 100%; justify-content: space-between; padding: .15rem; }
+  .switcher { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .15rem; padding: .15rem; }
   .switcher-label { display: none; }
-  .switcher button { padding: .35rem .25rem; font-size: .8rem; flex: 1 1 auto; white-space: nowrap; }
+  .switcher button { padding: .35rem .25rem; font-size: .8rem; white-space: nowrap; }
   .spec-navbar span { display: none; }
   .spec-navbar.small .burger { display: grid; }
   .spec-type .spec-aa { font-size: 3.2rem; }
