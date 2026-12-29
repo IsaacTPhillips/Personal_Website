@@ -157,6 +157,23 @@
     document.querySelectorAll('[data-font="body"]').forEach(function (el) { el.textContent = st.fonts.body; });
   }
 
+  /* Sample buttons inside the demos answer when tapped, so they never feel dead. */
+  document.addEventListener("click", function (e) {
+    var cta = e.target.closest ? e.target.closest("[data-demo-cta]") : null;
+    if (!cta) return;
+    var spec = cta.closest(".spec");
+    var msg = spec ? spec.querySelector(".spec-msg") : null;
+    if (!msg) return;
+    if (cta.getAttribute("data-demo-cta") === "booking") {
+      var on = spec.querySelector(".slot.on");
+      msg.textContent = on
+        ? on.textContent + " requested. On your site, the request goes straight to you."
+        : "Pick a time first.";
+    } else {
+      msg.textContent = cta.getAttribute("data-demo-cta");
+    }
+  });
+
   document.addEventListener("click", function (e) {
     var slot = e.target.closest ? e.target.closest(".slot") : null;
     if (!slot) return;

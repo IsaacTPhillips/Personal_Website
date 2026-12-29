@@ -237,7 +237,7 @@ html[data-style="playful"] .spec-hero-body {
 html[data-style="playful"] .spec-navbar { border: var(--pf-out); border-radius: calc(var(--radius) * 3); padding: .55rem .6rem .55rem 1.1rem; background: var(--bg); }
 html[data-style="playful"] .spec-navbar b { font-family: var(--font-d); font-weight: 700; }
 html[data-style="playful"] .spec-navbar span { color: var(--pf-ink); font-weight: 600; }
-html[data-style="playful"] .spec-navbar em {
+html[data-style="playful"] .spec-navbar .nav-cta {
   font-family: var(--font-d); background: var(--accent); color: var(--accent-fg);
   border: 2px solid var(--pf-ink); border-radius: calc(var(--radius) * 3);
 }

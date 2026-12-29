@@ -136,6 +136,7 @@ html[data-style="simple"] [data-set-style="simple"], html[data-style="vibe"] [da
 .spec-h { font-family: var(--font-d); font-size: 1.5rem; line-height: 1.15; display: block; }
 .spec-p { color: var(--muted); display: block; }
 .spec-kicker { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.spec-btn, .nav-cta { border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
 .spec-btn {
   justify-self: start; background: var(--accent); color: var(--accent-fg);
   padding: calc(.55rem * var(--space)) calc(1.1rem * var(--space));
@@ -148,7 +149,7 @@ html[data-style="simple"] [data-set-style="simple"], html[data-style="vibe"] [da
 .spec-navbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .6rem .9rem; border: 1px solid var(--line); border-radius: var(--radius); font-size: .9rem; }
 .spec-navbar b { font-family: var(--font-d); margin-right: auto; }
 .spec-navbar span { color: var(--muted); }
-.spec-navbar em { font-style: normal; background: var(--accent); color: var(--accent-fg); padding: .3rem .7rem; border-radius: var(--radius); font-weight: 600; }
+.spec-navbar .nav-cta { font-size: inherit; background: var(--accent); color: var(--accent-fg); padding: .3rem .7rem; border-radius: var(--radius); font-weight: 600; }
 .spec-phone { width: 11rem; justify-self: center; border: 2px solid var(--line); border-radius: calc(var(--radius) + 10px); padding: .5rem; display: grid; gap: .6rem; }
 .spec-navbar.small { padding: .4rem .6rem; }
 .burger { display: grid; gap: 3px; }
@@ -303,7 +304,7 @@ html[data-style="vibe"] .piece-num { display: block; position: absolute; top: 1r
 html[data-style="vibe"] .piece-num::before { content: "// "; }
 html[data-style="vibe"] .piece h2 { background: linear-gradient(120deg, #fff, #C4B5FD); -webkit-background-clip: text; background-clip: text; color: transparent; }
 html[data-style="vibe"] .spec { background: rgba(7,6,13,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
-html[data-style="vibe"] .spec-btn, html[data-style="vibe"] .spec-navbar em { box-shadow: 0 0 16px rgba(139,92,246,.6); }
+html[data-style="vibe"] .spec-btn, html[data-style="vibe"] .spec-navbar .nav-cta { box-shadow: 0 0 16px rgba(139,92,246,.6); }
 html[data-style="vibe"] [data-set-style="vibe"] { box-shadow: 0 0 16px rgba(139,92,246,.6); }
 html[data-style="vibe"] .demo-card, html[data-style="vibe"] .contact { backdrop-filter: blur(14px); }
 html[data-style="vibe"] .contact { text-align: center; }

@@ -63,7 +63,8 @@ window.PIECES = [
       '<div class="spec-hero-body"><span class="spec-kicker">Sample business</span>' +
       '<strong class="spec-h">Your business name</strong>' +
       '<span class="spec-p">One line on what you do and who you do it for.</span>' +
-      '<span class="spec-btn">Book now</span></div></div>'
+      '<button type="button" class="spec-btn" data-demo-cta="On your site, this opens your booking page.">Book now</button>' +
+      '<small class="spec-note spec-msg" role="status" aria-live="polite"></small></div></div>'
   },
   {
     id: "navigation", motion: "Slide-in with a staggered drop",
@@ -75,7 +76,8 @@ window.PIECES = [
     ],
     changes: ["Which pages appear and in what order", "A sticky header that follows the scroll", "A highlighted call-to-action button", "Mobile menu style"],
     demo:
-      '<div class="spec spec-nav"><div class="spec-navbar"><b>Logo</b><span>Services</span><span>About</span><span>Contact</span><em>Book now</em></div>' +
+      '<div class="spec spec-nav"><div class="spec-navbar"><b>Logo</b><span>Services</span><span>About</span><span>Contact</span><button type="button" class="nav-cta" data-demo-cta="On your site, this button stays one tap away on every page.">Book now</button></div>' +
+      '<small class="spec-note spec-msg" role="status" aria-live="polite"></small>' +
       '<div class="spec-phone"><div class="spec-navbar small"><b>Logo</b><span class="burger"><i></i><i></i><i></i></span></div><div class="spec-lines"><i></i><i></i><i></i></div></div></div>'
   },
   {
@@ -130,7 +132,8 @@ window.PIECES = [
       '<div class="spec spec-booking"><span class="spec-field">Your name</span><div class="spec-slots">' +
       '<button type="button" class="slot" aria-pressed="false">9:00</button><button type="button" class="slot" aria-pressed="false">10:30</button>' +
       '<button type="button" class="slot" aria-pressed="false">1:00</button><button type="button" class="slot" aria-pressed="false">3:30</button></div>' +
-      '<span class="spec-btn">Request time</span><small class="spec-note">Demo only. Tap a time.</small></div>'
+      '<button type="button" class="spec-btn" data-demo-cta="booking">Request time</button>' +
+      '<small class="spec-note spec-msg" role="status" aria-live="polite">Demo only. Tap a time, then request it.</small></div>'
   },
   {
     id: "trust", motion: "Typewriter text and a spring pop",
