@@ -62,6 +62,13 @@
         <h2>Customize it</h2>
         <p class="customize-hint">Try a few options. The preview updates as you go.</p>
         <div class="stage" data-stage></div>
+        <div data-piece-options></div>
+        <fieldset class="opt opt-motion">
+          <legend>Motion</legend>
+          <div class="opt-row" data-motion-options></div>
+          <button type="button" class="btn btn-ghost btn-small" data-replay>Replay</button>
+          <p class="opt-note" data-motion-note></p>
+        </fieldset>
         <fieldset class="opt">
           <legend>Accent color</legend>
           <div class="opt-row" data-accent-options></div>
@@ -83,7 +90,11 @@
             <label><input type="radio" name="spacing" value="1.35"> Airy</label>
           </div>
         </fieldset>
-        <button type="button" class="btn btn-ghost" data-reset>Reset options</button>
+        <div class="customize-actions">
+          <button type="button" class="btn btn-primary" data-send-picks>Send these picks</button>
+          <button type="button" class="btn btn-ghost" data-reset>Reset options</button>
+        </div>
+        <p class="customize-hint">Sending opens the Start a project form with your picks already written in. Have a website you like? Add its link there.</p>
       </div>
     </section>
 

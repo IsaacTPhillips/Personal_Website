@@ -34,6 +34,8 @@
       '<select id="' + p + '-style" name="style_liked">' +
       STYLE_OPTIONS.map(function (o) { return '<option value="' + o + '">' + o + "</option>"; }).join("") +
       "</select></div>" +
+      '<div class="field"><label for="' + p + '-reference">A website you like <span class="opt-label">(optional)</span></label>' +
+      '<input id="' + p + '-reference" name="reference" type="text" inputmode="url" autocomplete="off" maxlength="300" placeholder="Paste a link to use as a reference"></div>' +
       '<div class="field field-wide"><label for="' + p + '-message">What does your business need?</label>' +
       '<textarea id="' + p + '-message" name="message" rows="5" required maxlength="4000" placeholder="For example: a menu and hours page, online booking, or a quote form."></textarea></div>' +
       '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
@@ -108,6 +110,7 @@
         email: v("email"),
         phone: v("phone") || "Not given",
         style_liked: styleSelect ? styleSelect.value : "",
+        reference_site: v("reference") || "Not given",
         message: v("message"),
         page: location.href.split("?")[0]
       };
@@ -184,11 +187,18 @@
   /* A click on the dimmed area outside the panel closes it. */
   dialog.addEventListener("click", function (e) { if (e.target === dialog) closeModal(); });
 
-  /* note: optional text for the message box, used only if it is empty. */
-  window.openProjectModal = function (from, note) {
+  /* note: optional text for the message box. It never overwrites what the
+     visitor typed: it fills an empty box, or (with replace, used by "Send
+     these picks") swaps out a note we wrote earlier, or adds below their text. */
+  var autoNote = "";
+  window.openProjectModal = function (from, note, replace) {
     opener = from || document.activeElement;
     var msg = modalForm.elements.namedItem("message");
-    if (note && msg && !msg.value.trim()) msg.value = note;
+    if (note && msg) {
+      var cur = msg.value.trim();
+      if (!cur || (replace && cur === autoNote.trim())) { msg.value = note; autoNote = note; }
+      else if (replace && cur.indexOf(note) === -1) msg.value = cur + "\n\n" + note; /* keep their words, add the picks */
+    }
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
     document.documentElement.classList.add("modal-open");

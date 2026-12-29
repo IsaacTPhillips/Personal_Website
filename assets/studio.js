@@ -98,8 +98,11 @@
     document.querySelector("[data-piece-num]").textContent = "Piece " + pad(idx + 1) + " of " + TOTAL;
     document.querySelector("[data-piece-title]").textContent = piece.title;
     document.querySelector("[data-piece-long]").innerHTML = piece.long.map(function (t) { return "<p>" + t + "</p>"; }).join("");
-    document.querySelector("[data-piece-changes]").innerHTML = piece.changes.map(function (c) { return "<li>" + c + "</li>"; }).join("");
+    document.querySelector("[data-piece-changes]").innerHTML = piece.changes.map(function (c) { return "<li>" + c + "</li>"; }).join("") +
+      '<li class="and-more">And more. If you can picture it, ask.</li>';
     document.querySelector("[data-stage]").innerHTML = piece.demo;
+    buildPieceOptions();
+    buildMotionOptions();
 
     var prev = PIECES[(idx + PIECES.length - 1) % PIECES.length];
     var next = PIECES[(idx + 1) % PIECES.length];
@@ -117,8 +120,78 @@
       document.querySelector('input[name="corners"][value=""]').checked = true;
       document.querySelector('input[name="spacing"][value="1"]').checked = true;
       buildAccentOptions();
+      buildPieceOptions();
+      buildMotionOptions();
+      playMotion(); /* "None" is checked again: clears the motion */
       applyOptions();
     });
+    document.querySelector("[data-replay]").addEventListener("click", playMotion);
+    document.querySelector("[data-send-picks]").addEventListener("click", function (e) {
+      if (window.openProjectModal) window.openProjectModal(e.currentTarget, picksSummary(), true);
+    });
+  }
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+
+  /* One radio row per piece option (see the options note in pieces.js). */
+  function buildPieceOptions() {
+    var box = document.querySelector("[data-piece-options]");
+    if (!box || !piece) return;
+    box.innerHTML = (piece.options || []).map(function (o) {
+      var def = 0;
+      o.choices.forEach(function (c, i) { if (c[1] === "" && !o.target) def = i; });
+      return '<fieldset class="opt"><legend>' + o.legend + '</legend><div class="opt-row">' +
+        o.choices.map(function (c, i) {
+          return '<label><input type="radio" name="o-' + o.name + '" value="' + esc(c[1]) + '"' + (i === def ? " checked" : "") + "> " + c[0] + "</label>";
+        }).join("") + "</div></fieldset>";
+    }).join("");
+    box.querySelectorAll("input").forEach(function (inp) { inp.addEventListener("change", applyOptions); });
+  }
+
+  function buildMotionOptions() {
+    var box = document.querySelector("[data-motion-options]");
+    if (!box) return;
+    box.innerHTML = '<label><input type="radio" name="motion" value="" checked> None</label>' +
+      window.MOTIONS.map(function (m) {
+        return '<label><input type="radio" name="motion" value="' + m[0] + '"> ' + m[1] + "</label>";
+      }).join("");
+    box.querySelectorAll("input").forEach(function (inp) { inp.addEventListener("change", playMotion); });
+    var note = document.querySelector("[data-motion-note]");
+    if (note) note.textContent = reduceMotion.matches
+      ? "Your device is set to reduce motion, so the previews stay still. Pick one anyway and we will note it."
+      : "Pick a motion to watch the preview play it. Replay runs it again.";
+  }
+
+  /* Replays the chosen entrance motion on the preview's parts. */
+  function playMotion() {
+    var stage = document.querySelector("[data-stage]");
+    var pick = document.querySelector('input[name="motion"]:checked');
+    if (!stage) return;
+    stage.classList.remove("is-playing");
+    var m = pick ? pick.value : "";
+    if (!m) { stage.removeAttribute("data-anim"); return; }
+    stage.setAttribute("data-anim", m);
+    if (reduceMotion.matches) return;
+    var spec = stage.querySelector(".spec");
+    if (spec) Array.prototype.forEach.call(spec.children, function (el, i) { el.style.setProperty("--n", i); });
+    void stage.offsetWidth; /* restart the animation */
+    stage.classList.add("is-playing");
+  }
+
+  function checkedLabel(name) {
+    var inp = document.querySelector('input[name="' + name + '"]:checked');
+    return inp ? inp.parentNode.textContent.trim() : "";
+  }
+
+  /* Plain-text list of everything picked, for the Start a project form. */
+  function picksSummary() {
+    var lines = ["My picks for " + piece.title + " (" + STYLES[current].label + " style):"];
+    (piece.options || []).forEach(function (o) { lines.push("- " + o.legend + ": " + checkedLabel("o-" + o.name)); });
+    lines.push("- Motion: " + checkedLabel("motion"));
+    lines.push("- Accent color: " + checkedLabel("accent"));
+    lines.push("- Corners: " + checkedLabel("corners"));
+    lines.push("- Spacing: " + checkedLabel("spacing"));
+    return lines.join("\n");
   }
 
   function buildAccentOptions() {
@@ -143,16 +216,44 @@
     if (corners && corners.value) stage.style.setProperty("--radius", corners.value);
     else stage.style.removeProperty("--radius");
     stage.style.setProperty("--space", spacing ? spacing.value : "1");
+
+    (piece && piece.options || []).forEach(function (o) {
+      var inp = document.querySelector('input[name="o-' + o.name + '"]:checked');
+      var val = inp ? inp.value : "";
+      if (o.target) {
+        stage.querySelectorAll(o.target).forEach(function (el) { el.textContent = val; });
+        return;
+      }
+      if (val) stage.setAttribute("data-o-" + o.name, val);
+      else stage.removeAttribute("data-o-" + o.name);
+      if (o.kind === "font") {
+        var f = val ? val.split("|") : null;
+        if (f) {
+          stage.style.setProperty("--font-d", '"' + f[0] + '", system-ui, sans-serif');
+          stage.style.setProperty("--font-b", '"' + f[1] + '", system-ui, sans-serif');
+        } else {
+          stage.style.removeProperty("--font-d");
+          stage.style.removeProperty("--font-b");
+        }
+        stage.querySelectorAll('[data-font="display"]').forEach(function (el) { el.textContent = f ? f[0] : STYLES[current].fonts.display; });
+        stage.querySelectorAll('[data-font="body"]').forEach(function (el) { el.textContent = f ? f[1] : STYLES[current].fonts.body; });
+      }
+      if (o.kind === "palette") fillSwatches(stage, val && window.PALETTES[val] ? window.PALETTES[val] : STYLES[current].colors);
+    });
   }
 
   /* ---------- shared: swatches, fonts, slots ---------- */
-  function fillSpecimens() {
-    var st = STYLES[current];
-    document.querySelectorAll(".spec-swatches").forEach(function (box) {
-      box.innerHTML = st.colors.map(function (c) {
+  function fillSwatches(scope, colors) {
+    scope.querySelectorAll(".spec-swatches").forEach(function (box) {
+      box.innerHTML = colors.map(function (c) {
         return '<span class="sw" style="background:' + c[1] + '"><b>' + c[0] + "</b><code>" + c[1] + "</code></span>";
       }).join("");
     });
+  }
+
+  function fillSpecimens() {
+    var st = STYLES[current];
+    fillSwatches(document, st.colors);
     document.querySelectorAll('[data-font="display"]').forEach(function (el) { el.textContent = st.fonts.display; });
     document.querySelectorAll('[data-font="body"]').forEach(function (el) { el.textContent = st.fonts.body; });
   }
