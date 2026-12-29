@@ -1,14 +1,15 @@
 /* Contact form. GitHub Pages serves static files only, so messages go through
-   FormSubmit (formsubmit.co), which emails each one to Isaac. No account: the
-   first submission sends an "Activate form" email; after one click, every
-   message is delivered. To hide the address from the page source, swap the
-   address in ENDPOINT for the random alias FormSubmit gives after activation. */
+   Web3Forms (web3forms.com), which emails each one to the inbox tied to
+   ACCESS_KEY. The key is public by design (it can only send to that inbox),
+   so it is safe in page source. Switched from FormSubmit on 2026-12-29: its
+   replies took up to 86 s and its activation page would not load. */
 (function () {
   "use strict";
 
-  var INBOX = "isaacphillips44@gmail.com";
-  var ENDPOINT = "https://formsubmit.co/ajax/" + INBOX;
-  var TIMEOUT_MS = 45000;
+  var INBOX = "isaacphillips44@gmail.com"; /* shown only in the mailto fallback */
+  var ENDPOINT = "https://api.web3forms.com/submit";
+  var ACCESS_KEY = "edce661e-f02d-4263-b127-fa606ab8ab2a";
+  var TIMEOUT_MS = 30000;
   var SLOW_MS = 6000;
   var THANKS = "Thanks. Your message is on its way, and we will get back to you soon.";
 
@@ -69,10 +70,10 @@
     var name = v("name");
     var business = v("business");
     var data = {
-      _subject: "New website inquiry from " + name + (business ? " (" + business + ")" : ""),
-      _template: "table",
-      _captcha: "false",
-      _replyto: v("email"),
+      access_key: ACCESS_KEY,
+      subject: "New website inquiry from " + name + (business ? " (" + business + ")" : ""),
+      from_name: "isaacphillips.net",
+      replyto: v("email"),
       name: name,
       business: business || "Not given",
       email: v("email"),
@@ -85,9 +86,8 @@
     button.disabled = true;
     say("Sending...", "");
 
-    /* FormSubmit can be slow to answer (86 s was seen on 2026-12-29), and a
-       slow reply can still be delivered. So: reassure after a few seconds, and
-       on timeout say delivery is unconfirmed rather than failed. */
+    /* A slow reply can still be delivered. So: reassure after a few seconds,
+       and on timeout say delivery is unconfirmed rather than failed. */
     var timedOut = false;
     var ctrl = "AbortController" in window ? new AbortController() : null;
     var slow = setTimeout(function () { say("Still sending. This can take up to a minute, please keep this page open.", ""); }, SLOW_MS);
@@ -99,7 +99,7 @@
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(data)
     })
-      .then(function (r) { return r.json().catch(function () { return { success: "false" }; }); })
+      .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
       .then(function (res) {
         if (res && String(res.success) === "true") {
           form.reset();
