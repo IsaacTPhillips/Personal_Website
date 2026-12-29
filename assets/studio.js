@@ -91,6 +91,10 @@
     PIECES.forEach(function (p, i) { if (p.id === id) idx = i; });
     piece = PIECES[idx];
     document.title = piece.title + " | Isaac Phillips";
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.setAttribute("href", "https://isaacphillips.net/piece.html?p=" + piece.id);
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", piece.short);
     document.querySelector("[data-piece-num]").textContent = "Piece " + pad(idx + 1) + " of " + TOTAL;
     document.querySelector("[data-piece-title]").textContent = piece.title;
     document.querySelector("[data-piece-long]").innerHTML = piece.long.map(function (t) { return "<p>" + t + "</p>"; }).join("");

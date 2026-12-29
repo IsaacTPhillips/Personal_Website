@@ -1,5 +1,5 @@
 /* Isaac Phillips studio site.
-   One set of content, four styles. html[data-style] picks the style.
+   One set of content, six styles (Playful and Luxe live in style-playful.css and style-luxe.css). html[data-style] picks the style.
    Each style changes tokens AND layout. */
 
 /* ---------- tokens ---------- */
@@ -68,6 +68,8 @@ img { max-width: 100%; }
 .brand-mark i:nth-child(2) { background: var(--accent); }
 .brand:hover .brand-mark i:nth-child(1) { transform: translate(-2px, -2px); }
 .brand:hover .brand-mark i:nth-child(4) { transform: translate(2px, 2px); }
+.brand-name { font-size: 1rem; white-space: nowrap; }
+html[data-style] .topbar .header-cta { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .motion-tag { display: none; }
 .topnav { display: flex; gap: 1.1rem; margin-right: auto; }
@@ -522,6 +524,7 @@ html[data-style="motion"] .reveal.in .piece-text { opacity: 1; transform: none; 
   .topbar { gap: .4rem; padding-top: .5rem; padding-bottom: .5rem; }
   .brand-mark { width: 1.6rem; height: 1.6rem; }
   .topnav { display: none; }
+  html[data-style] .topbar .header-cta { display: inline-flex; margin-left: auto; padding: .5rem .9rem; font-size: .8rem; line-height: 1.2; min-height: 0; white-space: nowrap; }
   .switcher { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .15rem; padding: .15rem; }
   .switcher-label { display: none; }
   .switcher button { padding: .35rem .25rem; font-size: .8rem; white-space: nowrap; }

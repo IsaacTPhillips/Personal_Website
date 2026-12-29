@@ -6,7 +6,10 @@
 (function () {
   "use strict";
 
-  var ENDPOINT = "https://formsubmit.co/ajax/isaacphillips44@gmail.com";
+  var INBOX = "isaacphillips44@gmail.com";
+  var ENDPOINT = "https://formsubmit.co/ajax/" + INBOX;
+  var TIMEOUT_MS = 15000;
+  var THANKS = "Thanks. Your message is on its way, and we will get back to you soon.";
 
   var form = document.getElementById("contact-form");
   if (!form) return;
@@ -32,6 +35,16 @@
     status.className = "form-status" + (kind ? " is-" + kind : "");
   }
 
+  /* On a send failure, give a direct way to reach Isaac. */
+  function fail(msg) {
+    say(msg + " You can also email ", "error");
+    var a = document.createElement("a");
+    a.href = "mailto:" + INBOX + "?subject=" + encodeURIComponent("Website inquiry");
+    a.textContent = INBOX;
+    status.appendChild(a);
+    status.appendChild(document.createTextNode("."));
+  }
+
   function check() {
     var bad = null;
     form.querySelectorAll("[required]").forEach(function (el) {
@@ -44,7 +57,7 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (v("_honey")) return;
+    if (v("_honey")) { form.reset(); say(THANKS, "ok"); return; }
     var bad = check();
     if (bad) {
       say(bad.type === "email" ? "Please enter a valid email address." : "Please fill in your name, email and message.", "error");
@@ -71,8 +84,12 @@
     button.disabled = true;
     say("Sending...", "");
 
+    var ctrl = "AbortController" in window ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
+
     fetch(ENDPOINT, {
       method: "POST",
+      signal: ctrl ? ctrl.signal : undefined,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(data)
     })
@@ -82,14 +99,14 @@
           form.reset();
           if (styleSelect) delete styleSelect.dataset.touched;
           syncStyle();
-          say("Thanks. Your message is on its way, and we will get back to you soon.", "ok");
+          say(THANKS, "ok");
         } else {
-          say("Something went wrong sending your message. Please try again in a minute.", "error");
+          fail("Something went wrong sending your message. Please try again in a minute.");
         }
       })
       .catch(function () {
-        say("Could not reach the server. Check your connection and try again.", "error");
+        fail("Could not reach the server. Check your connection and try again.");
       })
-      .then(function () { button.disabled = false; });
+      .then(function () { clearTimeout(timer); button.disabled = false; });
   });
 })();
