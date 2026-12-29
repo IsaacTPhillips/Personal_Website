@@ -129,6 +129,7 @@
     document.querySelector("[data-send-picks]").addEventListener("click", function (e) {
       if (window.openProjectModal) window.openProjectModal(e.currentTarget, picksSummary(), true);
     });
+    window.getPicksSummary = picksSummary; /* contact.js: every opener on this page sends the picks */
   }
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
@@ -162,6 +163,9 @@
       : "Pick a motion to watch the preview play it. Replay runs it again.";
   }
 
+  var MOTION_PARTS = ".spec-bar, .spec-hero-body > *, .spec-navbar:not(.small) > *, .spec-phone, .spec-aa, .spec-type .spec-h, .spec-type .spec-p, .spec-fonts, " +
+    ".sw, .spec-card, .spec-booking > :not(.spec-callrow), .spec-callrow > *, .spec-review > *, .spec-summary > *, .spec-badges > *";
+
   /* Replays the chosen entrance motion on the preview's parts. */
   function playMotion() {
     var stage = document.querySelector("[data-stage]");
@@ -172,8 +176,15 @@
     if (!m) { stage.removeAttribute("data-anim"); return; }
     stage.setAttribute("data-anim", m);
     if (reduceMotion.matches) return;
-    var spec = stage.querySelector(".spec");
-    if (spec) Array.prototype.forEach.call(spec.children, function (el, i) { el.style.setProperty("--n", i); });
+    /* Animate the small visible parts (headline, button, each swatch, each
+       card), not the one or two outer blocks, so each motion reads clearly. */
+    stage.querySelectorAll(".mo-part").forEach(function (el) { el.classList.remove("mo-part"); });
+    var n = 0;
+    stage.querySelectorAll(MOTION_PARTS).forEach(function (el) {
+      if (el.offsetParent === null && getComputedStyle(el).position !== "fixed") return; /* hidden by an option */
+      el.classList.add("mo-part");
+      el.style.setProperty("--n", n++);
+    });
     void stage.offsetWidth; /* restart the animation */
     stage.classList.add("is-playing");
   }
@@ -269,7 +280,10 @@
     var on = spec ? spec.querySelector(".slot.on") : null;
     if (!on) { if (msg) msg.textContent = "Pick a time first."; return; }
     if (msg) msg.textContent = "Demo only. Tap a time, then request it.";
-    if (window.openProjectModal) window.openProjectModal(cta, "I would like online booking with open time slots, like the demo.");
+    if (window.openProjectModal) {
+      if (window.getPicksSummary) window.openProjectModal(cta, window.getPicksSummary(), true);
+      else window.openProjectModal(cta, "I would like online booking with open time slots, like the demo.");
+    }
   });
 
   document.addEventListener("click", function (e) {

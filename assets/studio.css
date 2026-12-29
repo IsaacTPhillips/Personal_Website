@@ -394,17 +394,17 @@ html[data-style] [data-stage][data-o-layout="summary"] .spec-summary { display: 
 html[data-style] [data-stage][data-o-layout="badges"] .spec-review { display: none; }
 
 /* ---------- motion gallery: entrance motions replayed on the preview ---------- */
-[data-stage].is-playing .spec > * { animation-duration: .7s; animation-fill-mode: both; animation-timing-function: cubic-bezier(.2, .8, .2, 1); animation-delay: calc(var(--n, 0) * 70ms); }
-[data-stage].is-playing[data-anim="fade"] .spec > * { animation-name: mo-fade; }
-[data-stage].is-playing[data-anim="slide"] .spec > * { animation-name: mo-slide; }
-[data-stage].is-playing[data-anim="zoom"] .spec > * { animation-name: mo-zoom; }
-[data-stage].is-playing[data-anim="blur"] .spec > * { animation-name: mo-blur; animation-duration: .9s; }
+[data-stage].is-playing .mo-part { animation-duration: .7s; animation-fill-mode: both; animation-timing-function: cubic-bezier(.2, .8, .2, 1); animation-delay: calc(var(--n, 0) * 70ms); }
+[data-stage].is-playing[data-anim="fade"] .mo-part { animation-name: mo-fade; }
+[data-stage].is-playing[data-anim="slide"] .mo-part { animation-name: mo-slide; }
+[data-stage].is-playing[data-anim="zoom"] .mo-part { animation-name: mo-zoom; }
+[data-stage].is-playing[data-anim="blur"] .mo-part { animation-name: mo-blur; animation-duration: .9s; }
 [data-stage].is-playing[data-anim="flip"] .spec { perspective: 700px; }
-[data-stage].is-playing[data-anim="flip"] .spec > * { animation-name: mo-flip; transform-origin: top center; }
-[data-stage].is-playing[data-anim="bounce"] .spec > * { animation-name: mo-bounce; animation-duration: .8s; animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
-[data-stage].is-playing[data-anim="stagger"] .spec > * { animation-name: mo-fade; animation-delay: calc(var(--n, 0) * 260ms); }
+[data-stage].is-playing[data-anim="flip"] .mo-part { animation-name: mo-flip; transform-origin: top center; }
+[data-stage].is-playing[data-anim="bounce"] .mo-part { animation-name: mo-bounce; animation-duration: .8s; animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+[data-stage].is-playing[data-anim="stagger"] .mo-part { animation-name: mo-fade; animation-delay: calc(var(--n, 0) * 260ms); }
 [data-stage].is-playing[data-anim="wipe"] .spec { animation: mo-wipe .9s cubic-bezier(.7, 0, .2, 1) both; }
-[data-stage].is-playing[data-anim="wipe"] .spec > * { animation: none; }
+[data-stage].is-playing[data-anim="wipe"] .mo-part { animation: none; }
 @keyframes mo-fade { from { opacity: 0; transform: translateY(18px); } }
 @keyframes mo-slide { from { opacity: 0; transform: translateX(-40px); } }
 @keyframes mo-zoom { from { opacity: 0; transform: scale(.8); } }
@@ -412,7 +412,7 @@ html[data-style] [data-stage][data-o-layout="badges"] .spec-review { display: no
 @keyframes mo-flip { from { opacity: 0; transform: rotateX(-80deg); } }
 @keyframes mo-bounce { 0% { opacity: 0; transform: translateY(-40px) scale(.9); } 100% { opacity: 1; transform: none; } }
 @keyframes mo-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@media (prefers-reduced-motion: reduce) { [data-stage].is-playing .spec, [data-stage].is-playing .spec > * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { [data-stage].is-playing .spec, [data-stage].is-playing .mo-part { animation: none !important; } }
 
 /* =====================================================
    SIMPLE: one calm column, hairlines, no motion

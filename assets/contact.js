@@ -112,7 +112,7 @@
         style_liked: styleSelect ? styleSelect.value : "",
         reference_site: v("reference") || "Not given",
         message: v("message"),
-        page: location.href.split("?")[0]
+        page: location.href /* keeps ?p= and style, so Isaac sees what they were looking at */
       };
 
       button.disabled = true;
@@ -197,7 +197,8 @@
     if (note && msg) {
       var cur = msg.value.trim();
       if (!cur || (replace && cur === autoNote.trim())) { msg.value = note; autoNote = note; }
-      else if (replace && cur.indexOf(note) === -1) msg.value = cur + "\n\n" + note; /* keep their words, add the picks */
+      else if (replace && autoNote && cur.indexOf(autoNote) !== -1) { msg.value = cur.replace(autoNote, note); autoNote = note; } /* swap the old picks */
+      else if (replace && cur.indexOf(note) === -1) { msg.value = cur + "\n\n" + note; autoNote = note; } /* keep their words, add the picks */
     }
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
@@ -210,6 +211,9 @@
     var t = e.target.closest ? e.target.closest("[data-open-project]") : null;
     if (!t) return;
     e.preventDefault();
-    window.openProjectModal(t, t.getAttribute("data-open-project") || "");
+    /* On a customize page every opener sends the current picks, so the note
+       always matches what the owner chose (studio.js sets getPicksSummary). */
+    if (window.getPicksSummary) window.openProjectModal(t, window.getPicksSummary(), true);
+    else window.openProjectModal(t, t.getAttribute("data-open-project") || "");
   });
 })();
