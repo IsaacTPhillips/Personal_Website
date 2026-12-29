@@ -93,11 +93,16 @@
     var slow = setTimeout(function () { say("Still sending. This can take up to a minute, please keep this page open.", ""); }, SLOW_MS);
     var timer = setTimeout(function () { timedOut = true; if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
 
+    /* FormData with only an Accept header is a "simple" CORS request: no
+       preflight, so nothing extra for the API's bot shield to refuse. */
+    var body = new FormData();
+    Object.keys(data).forEach(function (k) { body.append(k, data[k]); });
+
     fetch(ENDPOINT, {
       method: "POST",
       signal: ctrl ? ctrl.signal : undefined,
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(data)
+      headers: { Accept: "application/json" },
+      body: body
     })
       .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
       .then(function (res) {
