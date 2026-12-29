@@ -8,7 +8,8 @@
 
   var INBOX = "isaacphillips44@gmail.com";
   var ENDPOINT = "https://formsubmit.co/ajax/" + INBOX;
-  var TIMEOUT_MS = 15000;
+  var TIMEOUT_MS = 45000;
+  var SLOW_MS = 6000;
   var THANKS = "Thanks. Your message is on its way, and we will get back to you soon.";
 
   var form = document.getElementById("contact-form");
@@ -84,8 +85,13 @@
     button.disabled = true;
     say("Sending...", "");
 
+    /* FormSubmit can be slow to answer (86 s was seen on 2026-12-29), and a
+       slow reply can still be delivered. So: reassure after a few seconds, and
+       on timeout say delivery is unconfirmed rather than failed. */
+    var timedOut = false;
     var ctrl = "AbortController" in window ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
+    var slow = setTimeout(function () { say("Still sending. This can take up to a minute, please keep this page open.", ""); }, SLOW_MS);
+    var timer = setTimeout(function () { timedOut = true; if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
 
     fetch(ENDPOINT, {
       method: "POST",
@@ -105,8 +111,9 @@
         }
       })
       .catch(function () {
-        fail("Could not reach the server. Check your connection and try again.");
+        if (timedOut) fail("We could not confirm your message was delivered, though it may still arrive.");
+        else fail("Could not reach the server. Check your connection and try again.");
       })
-      .then(function () { clearTimeout(timer); button.disabled = false; });
+      .then(function () { clearTimeout(timer); clearTimeout(slow); button.disabled = false; });
   });
 })();
