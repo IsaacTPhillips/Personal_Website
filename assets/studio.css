@@ -223,6 +223,64 @@ html[data-style="vibe"] .contact .form-status.is-error, html[data-style="motion"
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 html[data-style="vibe"] .contact-form { margin-left: auto; margin-right: auto; }
 @media (max-width: 640px) { .contact-form { grid-template-columns: 1fr; } }
+
+/* ---------- "Start a project" pop-up (built by contact.js) ----------
+   The panel is a .contact, so each style's contact look carries over.
+   Looks go at low specificity (a style's own .contact rules win);
+   layout goes at high specificity (it must win over section rules). */
+html.modal-open { overflow: hidden; }
+.project-modal {
+  padding: 0; border: 0; background: transparent; color: var(--fg);
+  width: min(52rem, calc(100vw - 1.5rem)); max-width: none;
+  max-height: calc(100dvh - 1.5rem); overflow: visible;
+}
+.project-modal::backdrop { background: rgba(28, 27, 25, .5); backdrop-filter: blur(3px); }
+.project-modal .modal-panel {
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 6px); box-shadow: 0 24px 60px rgba(0, 0, 0, .3);
+}
+html[data-style] .project-modal .modal-panel, html:not([data-style]) .project-modal .modal-panel {
+  position: relative; margin: 0; max-width: none;
+  max-height: calc(100dvh - 1.5rem); overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(1.4rem, 4vw, 2.5rem);
+}
+.project-modal .contact-form { max-width: none; margin-top: 1.25rem; }
+.project-modal h2 { padding-right: 2.75rem; }
+/* centered titles (Vibe, Luxe) need the same room on both sides */
+html[data-style="vibe"] .project-modal h2, html[data-style="luxe"] .project-modal h2 { padding-left: 2.75rem; }
+.modal-close {
+  position: absolute; top: .75rem; right: .75rem; z-index: 2; width: 2.5rem; height: 2.5rem;
+  display: grid; place-items: center; border: 0; padding: 0; background: transparent;
+  color: var(--fg); font: inherit; font-size: 1.9rem; line-height: 1; cursor: pointer; border-radius: var(--radius);
+}
+.modal-close:hover { background: color-mix(in srgb, var(--fg) 9%, transparent); }
+.project-modal[open] .modal-panel { animation: pm-rise .3s ease-out; }
+@keyframes pm-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pm-fade { from { opacity: 0; } }
+@keyframes pm-zoom { from { opacity: 0; transform: scale(.94); } }
+@keyframes pm-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes pm-pop { 0% { opacity: 0; transform: scale(.82) rotate(-3deg); } 100% { opacity: 1; transform: none; } }
+
+html[data-style="vibe"] .project-modal::backdrop { background: rgba(7, 6, 13, .72); backdrop-filter: blur(8px); }
+html[data-style="vibe"] .project-modal .modal-panel {
+  background: rgba(16, 13, 30, .94); border-color: rgba(139, 92, 246, .45);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, .12), 0 0 70px rgba(124, 58, 237, .35);
+}
+html[data-style="vibe"] .project-modal[open] .modal-panel { animation: pm-zoom .35s cubic-bezier(.2, .8, .2, 1); }
+
+html[data-style="modern"] .project-modal::backdrop { background: rgba(25, 25, 25, .32); backdrop-filter: blur(6px); }
+html[data-style="modern"] .project-modal .modal-panel { border-radius: 24px; border-color: transparent; box-shadow: 0 30px 80px rgba(25, 25, 25, .22); }
+html[data-style="modern"] .project-modal[open] .modal-panel { animation: pm-rise .45s cubic-bezier(.2, .8, .2, 1); }
+
+html[data-style="motion"] .project-modal::backdrop { background: rgba(0, 0, 0, .82); }
+html[data-style="motion"] .project-modal .modal-panel { border: 2px solid var(--accent); border-radius: 0; box-shadow: 10px 10px 0 var(--accent2); }
+html[data-style="motion"] .project-modal[open] .modal-panel { animation: pm-wipe .45s cubic-bezier(.7, 0, .2, 1); }
+html[data-style="motion"] .modal-close { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  html .project-modal[open] .modal-panel { animation: none !important; }
+}
+
 .footer { border-top: 1px solid var(--line); padding: 2rem clamp(1rem, 4vw, 2.5rem); color: var(--muted); font-size: .9rem; text-align: center; }
 
 /* ---------- piece detail page ---------- */

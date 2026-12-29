@@ -63,8 +63,7 @@ window.PIECES = [
       '<div class="spec-hero-body"><span class="spec-kicker">Sample business</span>' +
       '<strong class="spec-h">Your business name</strong>' +
       '<span class="spec-p">One line on what you do and who you do it for.</span>' +
-      '<button type="button" class="spec-btn" data-demo-cta="On your site, this opens your booking page.">Book now</button>' +
-      '<small class="spec-note spec-msg" role="status" aria-live="polite"></small></div></div>'
+      '<button type="button" class="spec-btn" data-open-project="I would like customers to be able to book online.">Book now</button></div></div>'
   },
   {
     id: "navigation", motion: "Slide-in with a staggered drop",
@@ -76,8 +75,7 @@ window.PIECES = [
     ],
     changes: ["Which pages appear and in what order", "A sticky header that follows the scroll", "A highlighted call-to-action button", "Mobile menu style"],
     demo:
-      '<div class="spec spec-nav"><div class="spec-navbar"><b>Logo</b><span>Services</span><span>About</span><span>Contact</span><button type="button" class="nav-cta" data-demo-cta="On your site, this button stays one tap away on every page.">Book now</button></div>' +
-      '<small class="spec-note spec-msg" role="status" aria-live="polite"></small>' +
+      '<div class="spec spec-nav"><div class="spec-navbar"><b>Logo</b><span>Services</span><span>About</span><span>Contact</span><button type="button" class="nav-cta" data-open-project="I would like customers to be able to book online.">Book now</button></div>' +
       '<div class="spec-phone"><div class="spec-navbar small"><b>Logo</b><span class="burger"><i></i><i></i><i></i></span></div><div class="spec-lines"><i></i><i></i><i></i></div></div></div>'
   },
   {

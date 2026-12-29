@@ -157,21 +157,18 @@
     document.querySelectorAll('[data-font="body"]').forEach(function (el) { el.textContent = st.fonts.body; });
   }
 
-  /* Sample buttons inside the demos answer when tapped, so they never feel dead. */
+  /* Booking demo: "Request time" needs a picked slot, then opens the
+     Start a project pop-up (contact.js). "Book now" buttons open it directly
+     through their data-open-project attribute. */
   document.addEventListener("click", function (e) {
-    var cta = e.target.closest ? e.target.closest("[data-demo-cta]") : null;
+    var cta = e.target.closest ? e.target.closest('[data-demo-cta="booking"]') : null;
     if (!cta) return;
     var spec = cta.closest(".spec");
     var msg = spec ? spec.querySelector(".spec-msg") : null;
-    if (!msg) return;
-    if (cta.getAttribute("data-demo-cta") === "booking") {
-      var on = spec.querySelector(".slot.on");
-      msg.textContent = on
-        ? on.textContent + " requested. On your site, the request goes straight to you."
-        : "Pick a time first.";
-    } else {
-      msg.textContent = cta.getAttribute("data-demo-cta");
-    }
+    var on = spec ? spec.querySelector(".slot.on") : null;
+    if (!on) { if (msg) msg.textContent = "Pick a time first."; return; }
+    if (msg) msg.textContent = "Demo only. Tap a time, then request it.";
+    if (window.openProjectModal) window.openProjectModal(cta, "I would like online booking with open time slots, like the demo.");
   });
 
   document.addEventListener("click", function (e) {
