@@ -82,7 +82,10 @@
     list.innerHTML = html;
   }
 
-  /* ---------- piece page ---------- */
+  /* ---------- piece page ----------
+     Picks are saved per piece (builder.js), so they are still there after
+     visiting other pieces, and every Start a project opener sends them all. */
+  var B = window.Builder;
   var piece = null;
   function renderPiece() {
     if (!document.body.classList.contains("piece-page")) return;
@@ -101,8 +104,7 @@
     document.querySelector("[data-piece-changes]").innerHTML = piece.changes.map(function (c) { return "<li>" + c + "</li>"; }).join("") +
       '<li class="and-more">And more. If you can picture it, ask.</li>';
     document.querySelector("[data-stage]").innerHTML = piece.demo;
-    buildPieceOptions();
-    buildMotionOptions();
+    buildAll(B.picksFor(piece.id));
 
     var prev = PIECES[(idx + PIECES.length - 1) % PIECES.length];
     var next = PIECES[(idx + 1) % PIECES.length];
@@ -113,158 +115,115 @@
     b.setAttribute("href", pieceHref(next.id, current));
     b.innerHTML = next.title + " &rarr;";
 
-    document.querySelectorAll('input[name="corners"], input[name="spacing"]').forEach(function (inp) {
-      inp.addEventListener("change", applyOptions);
-    });
     document.querySelector("[data-reset]").addEventListener("click", function () {
-      document.querySelector('input[name="corners"][value=""]').checked = true;
-      document.querySelector('input[name="spacing"][value="1"]').checked = true;
-      buildAccentOptions();
-      buildPieceOptions();
-      buildMotionOptions();
-      playMotion(); /* "None" is checked again: clears the motion */
+      B.setPicks(piece.id, B.blank(piece));
+      buildAll(B.picksFor(piece.id));
+      B.play(stage(), "");
       applyOptions();
     });
-    document.querySelector("[data-replay]").addEventListener("click", playMotion);
+    document.querySelector("[data-replay]").addEventListener("click", function () { B.play(stage(), readPicks().motion); });
     document.querySelector("[data-send-picks]").addEventListener("click", function (e) {
-      if (window.openProjectModal) window.openProjectModal(e.currentTarget, picksSummary(), true);
+      if (window.openProjectModal) window.openProjectModal(e.currentTarget, window.getPicksSummary(), true);
     });
-    window.getPicksSummary = picksSummary; /* contact.js: every opener on this page sends the picks */
+    var add = document.querySelector("[data-add-site]");
+    add.addEventListener("click", function () { B.toggle(piece.id); syncAdd(); });
+    syncAdd();
+
+    /* A photo upload shows best in a split layout, so switch to it. */
+    document.addEventListener("yours-image", function (e) {
+      if (e.detail !== "photo" || piece.id !== "hero") return;
+      var lay = readPicks().o.layout;
+      if (lay !== "split" && lay !== "photo") {
+        var r = document.querySelector('input[name="o-layout"][value="split"]');
+        if (r) { r.checked = true; changedPick(); }
+      }
+    });
+    B.onChange(applyOptions);
+  }
+
+  function stage() { return document.querySelector("[data-stage]"); }
+
+  function syncAdd() {
+    var add = document.querySelector("[data-add-site]");
+    var on = B.inSite(piece.id);
+    add.setAttribute("aria-pressed", on ? "true" : "false");
+    add.textContent = on ? "In my site. Remove it" : "Add to my site";
   }
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
 
-  /* One radio row per piece option (see the options note in pieces.js). */
-  function buildPieceOptions() {
-    var box = document.querySelector("[data-piece-options]");
-    if (!box || !piece) return;
-    box.innerHTML = (piece.options || []).map(function (o) {
-      var def = 0;
-      o.choices.forEach(function (c, i) { if (c[1] === "" && !o.target) def = i; });
-      return '<fieldset class="opt"><legend>' + o.legend + '</legend><div class="opt-row">' +
-        o.choices.map(function (c, i) {
-          return '<label><input type="radio" name="o-' + o.name + '" value="' + esc(c[1]) + '"' + (i === def ? " checked" : "") + "> " + c[0] + "</label>";
-        }).join("") + "</div></fieldset>";
+  function radios(name, choices, checked, cls) {
+    return choices.map(function (c) {
+      return '<label' + (cls ? ' class="' + cls + '"' : "") + '><input type="radio" name="' + name + '" value="' + esc(c[1]) + '"' +
+        (c[1] === checked ? " checked" : "") + "> " + c[0] + "</label>";
     }).join("");
-    box.querySelectorAll("input").forEach(function (inp) { inp.addEventListener("change", applyOptions); });
   }
 
-  function buildMotionOptions() {
-    var box = document.querySelector("[data-motion-options]");
-    if (!box) return;
-    box.innerHTML = '<label><input type="radio" name="motion" value="" checked> None</label>' +
-      window.MOTIONS.map(function (m) {
-        return '<label><input type="radio" name="motion" value="' + m[0] + '"> ' + m[1] + "</label>";
-      }).join("");
-    box.querySelectorAll("input").forEach(function (inp) { inp.addEventListener("change", playMotion); });
+  /* Builds every option row with the saved picks checked. */
+  function buildAll(k) {
+    document.querySelector("[data-piece-options]").innerHTML = (piece.options || []).map(function (o) {
+      return '<fieldset class="opt"><legend>' + o.legend + '</legend><div class="opt-row">' + radios("o-" + o.name, o.choices, k.o[o.name]) + "</div></fieldset>";
+    }).join("");
+    document.querySelector("[data-motion-options]").innerHTML =
+      radios("motion", [["None", ""]].concat(window.MOTIONS.map(function (m) { return [m[1], m[0]]; })), k.motion);
+    document.querySelector("[data-corner-options]").innerHTML = radios("corners", B.CORNERS, k.corners);
+    document.querySelector("[data-spacing-options]").innerHTML = radios("spacing", B.SPACING, k.spacing);
+    buildAccentOptions(k.accent);
     var note = document.querySelector("[data-motion-note]");
     if (note) note.textContent = reduceMotion.matches
       ? "Your device is set to reduce motion, so the previews stay still. Pick one anyway and we will note it."
       : "Pick a motion to watch the preview play it. Replay runs it again.";
+    applyOptions();
   }
 
-  var MOTION_PARTS = ".spec-bar, .spec-hero-body > *, .spec-navbar:not(.small) > *, .spec-phone, .spec-aa, .spec-type .spec-h, .spec-type .spec-p, .spec-fonts, " +
-    ".sw, .spec-card, .spec-booking > :not(.spec-callrow), .spec-callrow > *, .spec-review > *, .spec-summary > *, .spec-badges > *";
-
-  /* Replays the chosen entrance motion on the preview's parts. */
-  function playMotion() {
-    var stage = document.querySelector("[data-stage]");
-    var pick = document.querySelector('input[name="motion"]:checked');
-    if (!stage) return;
-    stage.classList.remove("is-playing");
-    var m = pick ? pick.value : "";
-    if (!m) { stage.removeAttribute("data-anim"); return; }
-    stage.setAttribute("data-anim", m);
-    if (reduceMotion.matches) return;
-    /* Animate the small visible parts (headline, button, each swatch, each
-       card), not the one or two outer blocks, so each motion reads clearly. */
-    stage.querySelectorAll(".mo-part").forEach(function (el) { el.classList.remove("mo-part"); });
-    var n = 0;
-    stage.querySelectorAll(MOTION_PARTS).forEach(function (el) {
-      if (el.offsetParent === null && getComputedStyle(el).position !== "fixed") return; /* hidden by an option */
-      el.classList.add("mo-part");
-      el.style.setProperty("--n", n++);
-    });
-    void stage.offsetWidth; /* restart the animation */
-    stage.classList.add("is-playing");
-  }
-
-  function checkedLabel(name) {
-    var inp = document.querySelector('input[name="' + name + '"]:checked');
-    return inp ? inp.parentNode.textContent.trim() : "";
-  }
-
-  /* Plain-text list of everything picked, for the Start a project form. */
-  function picksSummary() {
-    var lines = ["My picks for " + piece.title + " (" + STYLES[current].label + " style):"];
-    (piece.options || []).forEach(function (o) { lines.push("- " + o.legend + ": " + checkedLabel("o-" + o.name)); });
-    lines.push("- Motion: " + checkedLabel("motion"));
-    lines.push("- Accent color: " + checkedLabel("accent"));
-    lines.push("- Corners: " + checkedLabel("corners"));
-    lines.push("- Spacing: " + checkedLabel("spacing"));
-    return lines.join("\n");
-  }
-
-  function buildAccentOptions() {
+  function buildAccentOptions(saved) {
     var box = document.querySelector("[data-accent-options]");
     if (!box) return;
     var colors = STYLES[current].accents;
-    box.innerHTML = '<label class="swatch-opt"><input type="radio" name="accent" value="" checked><span class="chip chip-default"></span> Style default</label>' +
+    var has = saved && colors.some(function (c) { return c[1].toUpperCase() === saved; });
+    box.innerHTML = '<label class="swatch-opt"><input type="radio" name="accent" value=""' + (has ? "" : " checked") + '><span class="chip chip-default"></span> Style default</label>' +
       colors.map(function (c) {
-        return '<label class="swatch-opt"><input type="radio" name="accent" value="' + c[1] + '"><span class="chip" style="background:' + c[1] + '"></span> ' + c[0] + "</label>";
+        return '<label class="swatch-opt"><input type="radio" name="accent" value="' + c[1] + '"' + (has && c[1].toUpperCase() === saved ? " checked" : "") +
+          '><span class="chip" style="background:' + c[1] + '"></span> ' + c[0] + "</label>";
       }).join("");
-    box.querySelectorAll("input").forEach(function (inp) { inp.addEventListener("change", applyOptions); });
+  }
+
+  /* One listener for every option row: save, redraw, and play a new motion. */
+  document.addEventListener("change", function (e) {
+    if (!piece || !e.target.closest || !e.target.closest(".customize")) return;
+    if (e.target.type !== "radio") return;
+    changedPick(e.target.name === "motion");
+  });
+  function changedPick(motionChanged) {
+    var k = readPicks();
+    B.setPicks(piece.id, k);
+    applyOptions();
+    if (motionChanged) B.play(stage(), k.motion);
+  }
+
+  function val(name) {
+    var inp = document.querySelector('input[name="' + name + '"]:checked');
+    return inp ? inp.value : "";
+  }
+  function readPicks() {
+    var o = {};
+    (piece.options || []).forEach(function (op) { o[op.name] = val("o-" + op.name); });
+    var accent = val("accent");
+    /* A saved accent from another style stays saved until a new one is picked. */
+    var saved = B.picksFor(piece.id).accent;
+    var inList = saved && STYLES[current].accents.some(function (c) { return c[1].toUpperCase() === saved; });
+    return { o: o, motion: val("motion"), accent: accent || (inList ? "" : saved), corners: val("corners"), spacing: val("spacing") || "1" };
   }
 
   function applyOptions() {
-    var stage = document.querySelector("[data-stage]");
-    if (!stage) return;
-    var accent = document.querySelector('input[name="accent"]:checked');
-    var corners = document.querySelector('input[name="corners"]:checked');
-    var spacing = document.querySelector('input[name="spacing"]:checked');
-    if (accent && accent.value) stage.style.setProperty("--accent", accent.value);
-    else stage.style.removeProperty("--accent");
-    if (corners && corners.value) stage.style.setProperty("--radius", corners.value);
-    else stage.style.removeProperty("--radius");
-    stage.style.setProperty("--space", spacing ? spacing.value : "1");
-
-    (piece && piece.options || []).forEach(function (o) {
-      var inp = document.querySelector('input[name="o-' + o.name + '"]:checked');
-      var val = inp ? inp.value : "";
-      if (o.target) {
-        stage.querySelectorAll(o.target).forEach(function (el) { el.textContent = val; });
-        return;
-      }
-      if (val) stage.setAttribute("data-o-" + o.name, val);
-      else stage.removeAttribute("data-o-" + o.name);
-      if (o.kind === "font") {
-        var f = val ? val.split("|") : null;
-        if (f) {
-          stage.style.setProperty("--font-d", '"' + f[0] + '", system-ui, sans-serif');
-          stage.style.setProperty("--font-b", '"' + f[1] + '", system-ui, sans-serif');
-        } else {
-          stage.style.removeProperty("--font-d");
-          stage.style.removeProperty("--font-b");
-        }
-        stage.querySelectorAll('[data-font="display"]').forEach(function (el) { el.textContent = f ? f[0] : STYLES[current].fonts.display; });
-        stage.querySelectorAll('[data-font="body"]').forEach(function (el) { el.textContent = f ? f[1] : STYLES[current].fonts.body; });
-      }
-      if (o.kind === "palette") fillSwatches(stage, val && window.PALETTES[val] ? window.PALETTES[val] : STYLES[current].colors);
-    });
+    if (!piece) return;
+    B.applyTo(stage(), piece, readPicks());
   }
 
-  /* ---------- shared: swatches, fonts, slots ---------- */
-  function fillSwatches(scope, colors) {
-    scope.querySelectorAll(".spec-swatches").forEach(function (box) {
-      box.innerHTML = colors.map(function (c) {
-        return '<span class="sw" style="background:' + c[1] + '"><b>' + c[0] + "</b><code>" + c[1] + "</code></span>";
-      }).join("");
-    });
-  }
-
+  /* ---------- shared: swatches, fonts ---------- */
   function fillSpecimens() {
     var st = STYLES[current];
-    fillSwatches(document, st.colors);
+    B.fillSwatches(document, st.colors);
     document.querySelectorAll('[data-font="display"]').forEach(function (el) { el.textContent = st.fonts.display; });
     document.querySelectorAll('[data-font="body"]').forEach(function (el) { el.textContent = st.fonts.body; });
   }
@@ -281,9 +240,20 @@
     if (!on) { if (msg) msg.textContent = "Pick a time first."; return; }
     if (msg) msg.textContent = "Demo only. Tap a time, then request it.";
     if (window.openProjectModal) {
-      if (window.getPicksSummary) window.openProjectModal(cta, window.getPicksSummary(), true);
+      var plan = window.getPicksSummary ? window.getPicksSummary() : null;
+      if (plan) window.openProjectModal(cta, plan, true);
       else window.openProjectModal(cta, "I would like online booking with open time slots, like the demo.");
     }
+  });
+
+  /* Color demo: the dark mode switch a visitor would see on the real site. */
+  document.addEventListener("click", function (e) {
+    var sw = e.target.closest ? e.target.closest(".spec-mode") : null;
+    if (!sw) return;
+    var spec = sw.closest(".spec");
+    var dark = spec.classList.toggle("is-dark");
+    sw.setAttribute("aria-pressed", dark ? "true" : "false");
+    sw.textContent = dark ? "Light mode" : "Dark mode";
   });
 
   document.addEventListener("click", function (e) {
@@ -320,7 +290,8 @@
     history.replaceState(null, "", location.pathname + "?" + q.toString() + location.hash);
 
     fillSpecimens();
-    if (piece) { buildAccentOptions(); applyOptions(); }
+    if (piece) { buildAccentOptions(B.picksFor(piece.id).accent); applyOptions(); }
+    document.dispatchEvent(new CustomEvent("stylechange", { detail: style }));
     heroVideo();
     onScroll();
   }
@@ -430,8 +401,16 @@
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
 
+  /* The sticky preview on phones sits just under the sticky top bar. */
+  function topbarHeight() {
+    var bar = document.querySelector(".topbar");
+    if (bar) root.style.setProperty("--topbar-h", bar.offsetHeight + "px");
+  }
+  addEventListener("resize", topbarHeight);
+
   renderIndex();
   renderPiece();
+  topbarHeight();
   applyStyle(current);
   setupReveals();
   setupTilt();

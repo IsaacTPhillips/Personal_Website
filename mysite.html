@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-style="simple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My site | Isaac Phillips</title>
+  <meta name="description" content="The website pieces you picked, stacked in order in your style. Reorder them, share the link, or send them to start your free preview.">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A website plan built on isaacphillips.net">
+  <meta property="og:image" content="https://isaacphillips.net/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="Website pieces picked and arranged by a local business owner.">
+  <script>(function(){try{var s=new URLSearchParams(location.search).get("style")||localStorage.getItem("ip-style");if(["simple","vibe","modern","motion","playful","luxe"].indexOf(s)>-1)document.documentElement.setAttribute("data-style",s);}catch(e){}})();</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Allura&family=Mulish:wght@300;400;800&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Grotesk:wght@400;500;700&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;800&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,700&family=Jost:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="assets/studio.css">
+  <link rel="stylesheet" href="assets/style-playful.css">
+  <link rel="stylesheet" href="assets/style-luxe.css">
+</head>
+<body class="mysite-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Isaac Phillips, home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name" aria-hidden="true">Isaac Phillips</span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="index.html#pieces" data-keep-style>All pieces</a>
+      <a href="mysite.html" data-keep-style aria-current="page">My site <span data-site-count></span></a>
+      <a href="index.html#contact" data-keep-style>Contact</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="index.html#contact" data-keep-style data-open-project>Free preview</a>
+    <div class="switcher" role="group" aria-label="Page style">
+      <span class="switcher-label">Style</span>
+      <button type="button" data-set-style="simple" aria-pressed="true">Simple</button>
+      <button type="button" data-set-style="vibe" aria-pressed="false">Vibe-coded</button>
+      <button type="button" data-set-style="modern" aria-pressed="false">Modern</button>
+      <button type="button" data-set-style="motion" aria-pressed="false">Motion</button>
+      <button type="button" data-set-style="playful" aria-pressed="false">Playful</button>
+      <button type="button" data-set-style="luxe" aria-pressed="false">Luxe</button>
+    </div>
+  </header>
+
+  <main id="main" class="detail mysite">
+    <section class="detail-head">
+      <a class="back" href="index.html#pieces" data-keep-style>&larr; All seven pieces</a>
+      <p class="kicker">Your plan</p>
+      <h1>My site</h1>
+      <div class="detail-long">
+        <p>The pieces you added, stacked in order in the <b data-style-label>Simple</b> style. Try other styles up top, move pieces around, then send it to us. We build your free preview from it.</p>
+      </div>
+    </section>
+
+    <div class="shared-banner" data-shared hidden>
+      <p>You are looking at a site plan someone shared. Changes here are not saved until you keep it.</p>
+      <button type="button" class="btn btn-primary btn-small" data-keep-shared>Make it my site</button>
+    </div>
+
+    <div class="mysite-tools">
+      <div class="yours" data-yours>
+        <label class="yours-name">Your business name <input type="text" data-biz maxlength="60" autocomplete="organization" placeholder="Type it to see it in every piece"></label>
+        <div class="yours-files">
+          <label class="file-btn">Your logo <input type="file" accept="image/*" data-img="logo"> <span class="file-state" data-img-name="logo"></span></label>
+          <label class="file-btn">A photo <input type="file" accept="image/*" data-img="photo"> <span class="file-state" data-img-name="photo"></span></label>
+          <button type="button" class="btn btn-ghost btn-small" data-img-clear hidden>Remove my images</button>
+        </div>
+        <p class="opt-note" data-yours-note role="status" aria-live="polite">Your logo and photo stay on this device. They are never uploaded or sent.</p>
+      </div>
+      <fieldset class="opt">
+        <legend>Language switch</legend>
+        <div class="opt-row">
+          <label><input type="radio" name="site-lang" value="" checked> English only</label>
+          <label><input type="radio" name="site-lang" value="on"> English and Spanish</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="site-frame" data-site-frame>
+      <div class="site-lang" data-lang-pill hidden role="group" aria-label="Preview language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <p class="opt-note" data-lang-note hidden>The preview shows the sample lines in Spanish. On your site, every page gets translated.</p>
+      <ol class="site-stack" data-site-stack></ol>
+      <div class="site-empty" data-site-empty hidden>
+        <h2>Nothing here yet</h2>
+        <p>Add pieces below, or open any piece, customize it and press Add to my site.</p>
+      </div>
+    </div>
+
+    <section class="site-add" data-site-add>
+      <h2>Add a piece</h2>
+      <div class="opt-row" data-add-list></div>
+    </section>
+
+    <div class="customize-actions site-actions">
+      <button type="button" class="btn btn-primary" data-send-site>Send my site</button>
+      <button type="button" class="btn btn-ghost" data-copy-link>Copy share link</button>
+      <button type="button" class="btn btn-ghost" data-clear-site>Start over</button>
+    </div>
+    <p class="opt-note" data-copy-status role="status" aria-live="polite"></p>
+    <input class="share-field" type="text" readonly data-share-field hidden aria-label="Share link">
+  </main>
+
+  <footer class="footer">
+    <p>Isaac Phillips. Websites for local businesses in Bloomington-Normal, Illinois.</p>
+  </footer>
+
+  <script src="assets/pieces.js"></script>
+  <script src="assets/builder.js"></script>
+  <script src="assets/studio.js"></script>
+  <script src="assets/mysite.js"></script>
+  <script src="assets/contact.js"></script>
+</body>
+</html>

@@ -40,7 +40,8 @@
       '<textarea id="' + p + '-message" name="message" rows="5" required maxlength="4000" placeholder="For example: a menu and hours page, online booking, or a quote form."></textarea></div>' +
       '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="field-wide form-actions"><button type="submit" class="btn btn-primary">Get my free preview</button>' +
-      '<p class="form-status" role="status" aria-live="polite"></p></div>' +
+      '<p class="form-status" role="status" aria-live="polite"></p>' +
+      '<p class="form-plan" hidden>Your site plan from this visit goes along with your message. <a href="mysite.html">See it</a></p></div>' +
       "</form>";
   }
 
@@ -60,6 +61,13 @@
     if (styleSelect) styleSelect.addEventListener("change", function () { styleSelect.dataset.touched = "1"; });
     new MutationObserver(syncStyle).observe(document.documentElement, { attributes: true, attributeFilter: ["data-style"] });
     syncStyle();
+
+    /* A plan built on the customize pages (builder.js) is sent with any form. */
+    var planNote = form.querySelector(".form-plan");
+    function plan() { return window.getPicksSummary ? window.getPicksSummary() : null; }
+    function syncPlan() { if (planNote) planNote.hidden = !plan(); }
+    form.addEventListener("focusin", syncPlan);
+    syncPlan();
 
     function v(n) { var el = form.elements.namedItem(n); return el ? String(el.value).trim() : ""; }
 
@@ -114,6 +122,8 @@
         message: v("message"),
         page: location.href /* keeps ?p= and style, so Isaac sees what they were looking at */
       };
+      var sitePlan = plan();
+      if (sitePlan && data.message.indexOf("My site plan") === -1) data.site_plan = sitePlan;
 
       button.disabled = true;
       say("Sending...", "");
@@ -200,6 +210,10 @@
       else if (replace && autoNote && cur.indexOf(autoNote) !== -1) { msg.value = cur.replace(autoNote, note); autoNote = note; } /* swap the old picks */
       else if (replace && cur.indexOf(note) === -1) { msg.value = cur + "\n\n" + note; autoNote = note; } /* keep their words, add the picks */
     }
+    /* The business name typed into a preview fills the form too. */
+    var biz = modalForm.elements.namedItem("business");
+    var typed = window.getBusinessName ? window.getBusinessName() : "";
+    if (biz && typed && !biz.value.trim()) biz.value = typed;
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
     document.documentElement.classList.add("modal-open");
@@ -211,9 +225,10 @@
     var t = e.target.closest ? e.target.closest("[data-open-project]") : null;
     if (!t) return;
     e.preventDefault();
-    /* On a customize page every opener sends the current picks, so the note
-       always matches what the owner chose (studio.js sets getPicksSummary). */
-    if (window.getPicksSummary) window.openProjectModal(t, window.getPicksSummary(), true);
+    /* Once the visitor has a site plan (builder.js), every opener sends it,
+       so the note always matches what they chose. Otherwise, the button's note. */
+    var plan = window.getPicksSummary ? window.getPicksSummary() : null;
+    if (plan) window.openProjectModal(t, plan, true);
     else window.openProjectModal(t, t.getAttribute("data-open-project") || "");
   });
 })();

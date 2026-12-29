@@ -80,14 +80,18 @@ window.PIECES = [
       "A second button, like Call us next to Book now", "Your hours, address or an open-now badge up top", "A short announcement bar for specials or holiday hours"],
     options: [
       { name: "layout", legend: "Layout", choices: [["Style default", ""], ["Centered", "center"], ["Left-aligned", "left"], ["Split with photo", "split"], ["Photo background", "photo"]] },
-      { name: "button", legend: "Main button", target: ".spec-btn", choices: [["Book now", "Book now"], ["Call now", "Call now"], ["Get a free quote", "Get a free quote"], ["See the menu", "See the menu"], ["Order online", "Order online"]] }
+      { name: "button", legend: "Main button", target: ".spec-hero .spec-btn:not(.spec-btn-alt)", choices: [["Book now", "Book now"], ["Call now", "Call now"], ["Get a free quote", "Get a free quote"], ["See the menu", "See the menu"], ["Order online", "Order online"]] },
+      { name: "extra", legend: "Extra up top", choices: [["None", ""], ["Announcement bar", "bar"], ["Open-now badge", "open"], ["Second button", "second"]] }
     ],
     demo:
       '<div class="spec spec-hero"><div class="spec-bar"><i></i><i></i><i></i></div>' +
+      '<span class="spec-announce">Special this week: 20% off your first visit</span>' +
       '<div class="spec-hero-body"><span class="spec-photo" aria-hidden="true"></span><span class="spec-kicker">Sample business</span>' +
-      '<strong class="spec-h">Your business name</strong>' +
+      '<span class="spec-open">Open now, until 7 PM</span>' +
+      '<strong class="spec-h" data-bizname="Your business name">Your business name</strong>' +
       '<span class="spec-p">One line on what you do and who you do it for.</span>' +
-      '<button type="button" class="spec-btn" data-open-project="I would like customers to be able to book online.">Book now</button></div></div>'
+      '<button type="button" class="spec-btn" data-open-project="I would like customers to be able to book online.">Book now</button>' +
+      '<button type="button" class="spec-btn spec-btn-alt spec-btn2" data-open-project="I would like a call button next to my main button.">Call us</button></div></div>'
   },
   {
     id: "navigation", motion: "Slide-in with a staggered drop",
@@ -101,11 +105,12 @@ window.PIECES = [
       "A tap-to-call phone number in the header", "A bottom tab bar on phones", "Logo size and where it sits"],
     options: [
       { name: "button", legend: "Header button", target: ".nav-cta", choices: [["Book now", "Book now"], ["Call us", "Call us"], ["Get a quote", "Get a quote"], ["Order online", "Order online"]] },
-      { name: "mobile", legend: "Phone menu", choices: [["Menu button", ""], ["Bottom tab bar", "tabs"], ["Sticky call button", "call"]] }
+      { name: "mobile", legend: "Phone menu", choices: [["Menu button", ""], ["Bottom tab bar", "tabs"], ["Sticky call button", "call"]] },
+      { name: "phone", legend: "Phone number in header", choices: [["Hide", ""], ["Show", "on"]] }
     ],
     demo:
-      '<div class="spec spec-nav"><div class="spec-navbar"><b>Logo</b><span>Services</span><span>About</span><span>Contact</span><button type="button" class="nav-cta" data-open-project="I would like customers to be able to book online.">Book now</button></div>' +
-      '<div class="spec-phone"><div class="spec-navbar small"><b>Logo</b><span class="burger"><i></i><i></i><i></i></span></div><div class="spec-lines"><i></i><i></i><i></i></div>' +
+      '<div class="spec spec-nav"><div class="spec-navbar"><b data-logo>Logo</b><span>Services</span><span>About</span><span>Contact</span><small class="nav-phone">(309) 555-0100</small><button type="button" class="nav-cta" data-open-project="I would like customers to be able to book online.">Book now</button></div>' +
+      '<div class="spec-phone"><div class="spec-navbar small"><b data-logo>Logo</b><span class="burger"><i></i><i></i><i></i></span></div><div class="spec-lines"><i></i><i></i><i></i></div>' +
       '<div class="spec-tabbar" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="spec-callbar" aria-hidden="true">Call now</span></div></div>'
   },
   {
@@ -120,10 +125,11 @@ window.PIECES = [
       "A handwritten or script accent for one word", "Text size that stays easy to read for older customers", "Matching the lettering on your sign or menu"],
     options: [
       { name: "fonts", legend: "Font pairing", kind: "font", choices: [["Style default", ""], ["Classic", "Source Serif 4|Source Sans 3"], ["Clean", "Mulish|Mulish"], ["Techy", "Space Grotesk|Inter"], ["Poster", "Anton|DM Sans"], ["Friendly", "Fredoka|Nunito"], ["Elegant", "Bodoni Moda|Jost"]] },
-      { name: "size", legend: "Heading size", choices: [["Quiet", "quiet"], ["Balanced", ""], ["Loud", "loud"]] }
+      { name: "size", legend: "Heading size", choices: [["Quiet", "quiet"], ["Balanced", ""], ["Loud", "loud"]] },
+      { name: "script", legend: "Script accent", choices: [["None", ""], ["Add one", "on"]] }
     ],
     demo:
-      '<div class="spec spec-type"><span class="spec-aa">Aa</span><div><strong class="spec-h">Headline font</strong>' +
+      '<div class="spec spec-type"><span class="spec-aa">Aa</span><div><span class="spec-script">Fresh daily</span><strong class="spec-h">Headline font</strong>' +
       '<span class="spec-p">Body text stays plain and easy to read, even at small sizes on a phone.</span>' +
       '<span class="spec-fonts"><span data-font="display"></span> + <span data-font="body"></span></span></div></div>'
   },
@@ -139,9 +145,10 @@ window.PIECES = [
       "A palette pulled from a photo of your shop", "Seasonal colors for holidays", "A dark mode visitors can switch on"],
     options: [
       { name: "palette", legend: "Palette mood", kind: "palette", choices: [["Style palette", ""], ["Warm", "warm"], ["Cool", "cool"], ["Earthy", "earthy"], ["Bold", "bold"]] },
-      { name: "bg", legend: "Background", choices: [["Style default", ""], ["Light", "light"], ["Dark", "dark"], ["Tinted", "tint"]] }
+      { name: "bg", legend: "Background", choices: [["Style default", ""], ["Light", "light"], ["Dark", "dark"], ["Tinted", "tint"]] },
+      { name: "mode", legend: "Dark mode switch", choices: [["Hide", ""], ["Show", "on"]] }
     ],
-    demo: '<div class="spec spec-color"><div class="spec-swatches"></div></div>'
+    demo: '<div class="spec spec-color"><button type="button" class="spec-mode" aria-pressed="false">Dark mode</button><div class="spec-swatches"></div></div>'
   },
   {
     id: "services", motion: "Pinned horizontal scroll",
@@ -155,10 +162,11 @@ window.PIECES = [
       "Labels like Popular, New or Spicy", "How long each service takes", "Add-ons and package deals"],
     options: [
       { name: "layout", legend: "Layout", choices: [["Cards", ""], ["List", "list"], ["Menu board", "menu"]] },
-      { name: "price", legend: "Prices", target: ".spec-card > span:last-child", choices: [["Starting at", "From $00"], ["Exact", "$00"], ["Ask for a quote", "Ask for a quote"], ["Hidden", ""]] }
+      { name: "price", legend: "Prices", target: ".spec-card > span:last-child", choices: [["Starting at", "From $00"], ["Exact", "$00"], ["Ask for a quote", "Ask for a quote"], ["Hidden", ""]] },
+      { name: "tag", legend: "Label on a service", target: ".spec-tag", choices: [["None", ""], ["Popular", "Popular"], ["New", "New"], ["Best value", "Best value"]] }
     ],
     demo:
-      '<div class="spec spec-services"><div class="spec-card"><span class="spec-thumb"></span><b>Sample service</b><span>From $00</span></div>' +
+      '<div class="spec spec-services"><div class="spec-card"><span class="spec-tag"></span><span class="spec-thumb"></span><b>Sample service</b><span>From $00</span></div>' +
       '<div class="spec-card"><span class="spec-thumb"></span><b>Sample service</b><span>From $00</span></div>' +
       '<div class="spec-card"><span class="spec-thumb"></span><b>Sample service</b><span>From $00</span></div></div>'
   },
@@ -175,12 +183,13 @@ window.PIECES = [
       "A spot for customers to share a reference link or photo", "Reminders by text or email", "Deposits or no-show rules"],
     options: [
       { name: "type", legend: "Booking type", choices: [["Time slots", ""], ["Quote request", "quote"], ["Call and directions", "call"]] },
-      { name: "ref", legend: "Reference website field", choices: [["Hide", ""], ["Show", "on"]] }
+      { name: "ref", legend: "Photo or link field", choices: [["Hide", ""], ["Show", "on"]] },
+      { name: "confirm", legend: "After they book", target: ".spec-confirm", choices: [["Thank-you message", "Then: a thank-you message on screen"], ["Text reminder", "Then: a text reminder the day before"], ["Email confirmation", "Then: an email confirmation right away"]] }
     ],
     demo:
       '<div class="spec spec-booking"><span class="spec-field">Your name</span>' +
       '<span class="spec-field bk-q">What do you need?</span>' +
-      '<span class="spec-field bk-ref">A website you like (optional)</span>' +
+      '<span class="spec-field bk-ref">Photo or link of what you want (optional)</span>' +
       '<div class="spec-slots bk-s">' +
       '<button type="button" class="slot" aria-pressed="false">9:00</button><button type="button" class="slot" aria-pressed="false">10:30</button>' +
       '<button type="button" class="slot" aria-pressed="false">1:00</button><button type="button" class="slot" aria-pressed="false">3:30</button></div>' +
@@ -188,7 +197,7 @@ window.PIECES = [
       '<button type="button" class="spec-btn bk-q" data-open-project="I would like a quote request form on my site.">Send request</button>' +
       '<div class="spec-callrow bk-c"><button type="button" class="spec-btn" data-open-project="I would like call and directions buttons on my site.">Call now</button>' +
       '<button type="button" class="spec-btn spec-btn-alt" data-open-project="I would like call and directions buttons on my site.">Get directions</button></div>' +
-      '<small class="spec-note spec-msg bk-s" role="status" aria-live="polite">Demo only. Tap a time, then request it.</small></div>'
+      '<small class="spec-note spec-msg bk-s" role="status" aria-live="polite">Demo only. Tap a time, then request it.</small><small class="spec-confirm"></small></div>'
   },
   {
     id: "trust", motion: "Typewriter text and a spring pop",
@@ -202,12 +211,14 @@ window.PIECES = [
       "Before and after photos", "Awards, press and community work", "A live link to your Google reviews"],
     options: [
       { name: "layout", legend: "Layout", choices: [["Review card", ""], ["Rating summary", "summary"], ["Badges only", "badges"]] },
-      { name: "source", legend: "Review source", target: ".spec-src", choices: [["Google", "From Google reviews"], ["Yelp", "From Yelp"], ["Facebook", "From Facebook"], ["Your own site", "Collected on your site"]] }
+      { name: "source", legend: "Review source", target: ".spec-src", choices: [["Google", "From Google reviews"], ["Yelp", "From Yelp"], ["Facebook", "From Facebook"], ["Your own site", "Collected on your site"]] },
+      { name: "photos", legend: "Work photos", choices: [["None", ""], ["Before and after", "ba"], ["Photo strip", "strip"]] }
     ],
     demo:
       '<div class="spec spec-trust"><div class="spec-review"><span class="stars"><i>&#9734;</i><i>&#9734;</i><i>&#9734;</i><i>&#9734;</i><i>&#9734;</i></span>' +
       '<span class="spec-p">Your real customer review goes here.</span><b>Customer name</b><small class="spec-src">From Google reviews</small></div>' +
       '<div class="spec-summary"><strong>0.0</strong><span class="spec-summary-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="spec-p">Your average from 00 real reviews</span></div>' +
-      '<div class="spec-badges"><span>Licensed</span><span>Insured</span><span>Since 19XX</span></div></div>'
+      '<div class="spec-badges"><span>Licensed</span><span>Insured</span><span>Since 19XX</span></div>' +
+      '<div class="spec-ba"><span>Before</span><span>After</span></div><div class="spec-strip" aria-hidden="true"><i></i><i></i><i></i></div></div>'
   }
 ];

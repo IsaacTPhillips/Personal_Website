@@ -29,6 +29,7 @@
     <a class="brand" href="index.html" aria-label="Isaac Phillips, home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name" aria-hidden="true">Isaac Phillips</span></a>
     <nav class="topnav" aria-label="Main">
       <a href="index.html#pieces" data-keep-style>All pieces</a>
+      <a href="mysite.html" data-keep-style>My site <span data-site-count></span></a>
       <a href="index.html#contact" data-keep-style>Contact</a>
     </nav>
     <a class="btn btn-primary header-cta" href="index.html#contact" data-keep-style data-open-project>Free preview</a>
@@ -60,7 +61,16 @@
 
       <div class="customize" id="customize">
         <h2>Customize it</h2>
-        <p class="customize-hint">Try a few options. The preview updates as you go.</p>
+        <p class="customize-hint">Try a few options. The preview updates as you go, and your picks are saved for every piece.</p>
+        <div class="yours" data-yours>
+          <label class="yours-name">Your business name <input type="text" data-biz maxlength="60" autocomplete="organization" placeholder="Type it to see it in the preview"></label>
+          <div class="yours-files">
+            <label class="file-btn">Your logo <input type="file" accept="image/*" data-img="logo"> <span class="file-state" data-img-name="logo"></span></label>
+            <label class="file-btn">A photo <input type="file" accept="image/*" data-img="photo"> <span class="file-state" data-img-name="photo"></span></label>
+            <button type="button" class="btn btn-ghost btn-small" data-img-clear hidden>Remove my images</button>
+          </div>
+          <p class="opt-note" data-yours-note role="status" aria-live="polite">Your logo and photo stay on this device. They are never uploaded or sent.</p>
+        </div>
         <div class="stage" data-stage></div>
         <div data-piece-options></div>
         <fieldset class="opt opt-motion">
@@ -75,26 +85,18 @@
         </fieldset>
         <fieldset class="opt">
           <legend>Corners</legend>
-          <div class="opt-row">
-            <label><input type="radio" name="corners" value="" checked> Style default</label>
-            <label><input type="radio" name="corners" value="0px"> Sharp</label>
-            <label><input type="radio" name="corners" value="10px"> Soft</label>
-            <label><input type="radio" name="corners" value="24px"> Round</label>
-          </div>
+          <div class="opt-row" data-corner-options></div>
         </fieldset>
         <fieldset class="opt">
           <legend>Spacing</legend>
-          <div class="opt-row">
-            <label><input type="radio" name="spacing" value="0.75"> Compact</label>
-            <label><input type="radio" name="spacing" value="1" checked> Comfortable</label>
-            <label><input type="radio" name="spacing" value="1.35"> Airy</label>
-          </div>
+          <div class="opt-row" data-spacing-options></div>
         </fieldset>
         <div class="customize-actions">
-          <button type="button" class="btn btn-primary" data-send-picks>Send these picks</button>
-          <button type="button" class="btn btn-ghost" data-reset>Reset options</button>
+          <button type="button" class="btn btn-primary" data-send-picks>Send my picks</button>
+          <button type="button" class="btn btn-ghost" data-add-site aria-pressed="false">Add to my site</button>
+          <button type="button" class="btn btn-ghost" data-reset>Reset this piece</button>
         </div>
-        <p class="customize-hint">Sending opens the Start a project form with your picks already written in. Have a website you like? Add its link there.</p>
+        <p class="customize-hint">Sending opens the Start a project form with your picks from every piece written in. Add pieces to <a href="mysite.html" data-keep-style>My site</a> to see them stacked together. Have a website you like? Add its link in the form.</p>
       </div>
     </section>
 
@@ -115,6 +117,7 @@
   </footer>
 
   <script src="assets/pieces.js"></script>
+  <script src="assets/builder.js"></script>
   <script src="assets/studio.js"></script>
   <script src="assets/contact.js"></script>
 </body>
